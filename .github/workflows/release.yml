@@ -3,6 +3,8 @@ name: Release
 on:
   workflow_dispatch:
   push:
+  schedule:
+    - cron: '0 6 * * *'
 
 jobs:
   release:
@@ -19,24 +21,47 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Check upstream Morphe Patches update
+        id: upstream
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          UPSTREAM_VER=$(curl -fsSL https://raw.githubusercontent.com/MorpheApp/morphe-patches/main/patches-bundle.json | jq -r '.version // empty' | sed 's/^v//')
+          CURRENT_VER=$(tr -d '[:space:]' < .github/morphe-upstream-version || true)
+          echo "Upstream: $UPSTREAM_VER, Current: $CURRENT_VER"
+          if [ -n "$UPSTREAM_VER" ] && [ "$UPSTREAM_VER" != "$CURRENT_VER" ]; then
+            echo "$UPSTREAM_VER" > .github/morphe-upstream-version
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add .github/morphe-upstream-version
+            git commit -m "bump: Sync official Morphe Patches to v$UPSTREAM_VER"
+            git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Setup Java
+        if: github.event_name != 'schedule' || steps.upstream.outputs.changed == 'true'
         uses: actions/setup-java@v6
         with:
           distribution: 'temurin'
           java-version: '21'
 
       - name: Setup Node.js
+        if: github.event_name != 'schedule' || steps.upstream.outputs.changed == 'true'
         uses: actions/setup-node@v7
         with:
           node-version: 'lts/*'
           cache: 'npm'
 
       - name: Install dependencies
+        if: github.event_name != 'schedule' || steps.upstream.outputs.changed == 'true'
         run: npm install
 
       # Semantic release runs its own Gradle build command.
       # Only dev and main branch will generate a release as specified by .releaserc
       - name: Release
+        if: github.event_name != 'schedule' || steps.upstream.outputs.changed == 'true'
         uses: cycjimmy/semantic-release-action@v8
         id: release
         env:
@@ -53,7 +78,7 @@ jobs:
       # Always verify compilation when semantic-release did not publish a release.
       # This covers non-main/dev branches, chore commits, docs commits, etc.
       - name: Verify project compiles
-        if: steps.release.outputs.new_release_published != 'true'
+        if: (github.event_name != 'schedule' || steps.upstream.outputs.changed == 'true') && steps.release.outputs.new_release_published != 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./gradlew :patches:buildAndroid clean --no-daemon

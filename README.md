@@ -1,6 +1,6 @@
 # Praveensenpai YT Filter Patches
 
-Custom channel, keyword/regex, and Shorts feed filter patches for YouTube built on [Morphe](https://morphe.software/) to run alongside the official Morphe YouTube patches.
+Custom channel, keyword/regex, and Shorts feed filter patches for YouTube built on [Morphe](https://morphe.software/), automatically bundled with the latest official Morphe Patches for one-click install in Morphe Manager.
 
 > **Work logged in or logged out:** Rules are stored locally on device and filter Home, Search, Up Next, Shorts, and Community Posts regardless of Google account sign-in status.
 
