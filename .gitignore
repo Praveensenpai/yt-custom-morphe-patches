@@ -1,6 +1,7 @@
 ### Morphe
 # Private key that signs the patches file
 morphe-signing.key
+.local-dev/
 
 ### Java template
 # Compiled class file
