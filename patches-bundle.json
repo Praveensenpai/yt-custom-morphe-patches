@@ -1,7 +1,8 @@
 {
-  "created_at": "",
-  "description": "",
-  "download_url": "",
+  "created_at": "2026-12-16T19:51:40",
+  "description": "## 1.0.0 (2026-12-16)\n\n### ✨ New Features\n\n* Add YouTube channel, keyword, and Shorts feed filter patches ([02efecc](https://github.com/Praveensenpai/yt-custom-morphe-patches/commit/02efecc5a911c8e12cff42740310ba2ec22462eb))\n* Release YouTube channel, keyword, and Shorts feed filter patches ([b9715a9](https://github.com/Praveensenpai/yt-custom-morphe-patches/commit/b9715a992b0f6bfa5cb455f087060153ffaaca1d))",
+  "download_url": "https://github.com/Praveensenpai/yt-custom-morphe-patches/releases/download/v1.0.0/patches-1.0.0.mpp",
   "signature_download_url": "",
-  "version": ""
+  "version": "1.0.0",
+  "public_key": "BihkdPl/jGi3nlAu5ers89euq0V7iT09SBs1ABlN7ZQ="
 }
