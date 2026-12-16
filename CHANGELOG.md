@@ -1,3 +1,10 @@
+## [1.1.0](https://github.com/Praveensenpai/yt-custom-morphe-patches/compare/v1.0.0...v1.1.0) (2026-12-16)
+
+### ✨ New Features
+
+* Merge official Morphe Patches into single release bundle ([f54e945](https://github.com/Praveensenpai/yt-custom-morphe-patches/commit/f54e9456298264a63d4fd621ec8b5c69a347d323))
+* Release unified official + custom YT filter bundle ([eb4d037](https://github.com/Praveensenpai/yt-custom-morphe-patches/commit/eb4d037f8db9d8b33c95b2a6c39021a52b6efcbb))
+
 ## 1.0.0 (2026-12-16)
 
 ### ✨ New Features
