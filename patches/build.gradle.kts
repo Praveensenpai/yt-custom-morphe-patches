@@ -10,17 +10,16 @@ plugins {
     alias(libs.plugins.animalsniffer)
 }
 
-group = "app.template"
+group = "app.paisen.ytfilter"
 
 patches {
-    // TODO: Update this section with your project details.
     about {
-        name = "UserXYZ Patches"
-        description = "Patches for apps I like"
-        source = "git@github.com:UserXYZ/morphe-patches.git"
-        author = "Awesome dev"
+        name = "Praveensenpai YT Filter Patches"
+        description = "Custom feed & channel filter patches for YouTube"
+        source = "https://github.com/Praveensenpai/yt-custom-morphe-patches"
+        author = "Praveensenpai"
         contact = "na"
-        website = "na"
+        website = "https://github.com/Praveensenpai/yt-custom-morphe-patches"
         license = "GPLv3"
     }
 }

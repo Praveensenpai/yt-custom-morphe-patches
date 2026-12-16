@@ -1,4 +1,4 @@
-rootProject.name = "morphe-patches-template"
+rootProject.name = "yt-custom-morphe-patches"
 
 pluginManagement {
     repositories {
