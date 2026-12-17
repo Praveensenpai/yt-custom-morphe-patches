@@ -1,3 +1,9 @@
+## [1.4.0](https://github.com/Praveensenpai/yt-custom-morphe-patches/compare/v1.3.0...v1.4.0) (2026-12-17)
+
+### ✨ New Features
+
+* **discord:** add Discord Telemetry Trim and Upsell Declutter patches ([2e4a599](https://github.com/Praveensenpai/yt-custom-morphe-patches/commit/2e4a599a0f51d3d8d7f10a7721c4709d7efe6210))
+
 ## [1.3.0](https://github.com/Praveensenpai/yt-custom-morphe-patches/compare/v1.2.0...v1.3.0) (2026-12-17)
 
 ### ✨ New Features
