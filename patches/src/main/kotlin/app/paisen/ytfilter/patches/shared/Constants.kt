@@ -83,4 +83,21 @@ object Constants {
             )
         )
     )
+
+    val COMPATIBILITY_DISCORD = Compatibility(
+        name = "Discord",
+        packageName = "com.discord",
+        apkFileType = ApkFileType.APK_REQUIRED,
+        appIconColor = 0x5865F2,
+        targets = listOf(
+            AppTarget(
+                version = null,
+                isExperimental = true
+            ),
+            AppTarget(
+                version = "351.11 - Stable",
+                minSdk = 26
+            )
+        )
+    )
 }

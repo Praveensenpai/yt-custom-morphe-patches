@@ -1,10 +1,9 @@
 package app.paisen.ytfilter.patches.pocketfm.lightweight
 
-import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
-import app.paisen.ytfilter.patches.pocketfm.stubVoidMethod
 import app.paisen.ytfilter.patches.shared.Constants.COMPATIBILITY_POCKETFM
+import app.paisen.ytfilter.patches.shared.hookOkHttpUrlFilter
+import app.paisen.ytfilter.patches.shared.stubVoidMethod
 import java.util.logging.Logger
 
 private const val LEGACY_RELAY_MANAGER = "Lcom/radio/pocketfm/app/ads/AdsSDKInitRelayManager;"
@@ -14,7 +13,6 @@ private const val RADIOLY_APP = "Lcom/radio/pocketfm/app/RadioLyApplication;"
 private const val UNITY_ADS = "Lcom/unity3d/ads/UnityAds;"
 private const val UNITY_SERVICES = "Lcom/unity3d/services/UnityServices;"
 private const val ADJOE_PLAYTIME = "Lio/adjoe/sdk/Playtime;"
-private const val OKHTTP_REQUEST_BUILDER = "Lokhttp3/Request\$Builder;"
 private const val NETWORK_TRIM_CLASS =
     "Lapp/paisen/ytfilter/extension/pocketfm/PocketFmNetworkTrim;"
 
@@ -32,7 +30,7 @@ val pocketFmLightweightPatch = patch(
         val log = Logger.getLogger("PocketFmLightweightPatch")
         stubRelayManagers(log)
         stubThirdPartyInitSdks(log)
-        hookNetworkTrim(log)
+        hookOkHttpUrlFilter(log, NETWORK_TRIM_CLASS)
     }
 }
 
@@ -109,25 +107,4 @@ private fun stubThirdPartyInitSdks(log: Logger) {
         ),
     )
     playtimeInitSignatures.forEach { params -> stubVoidMethod(log, ADJOE_PLAYTIME, "init", params) }
-}
-
-private fun hookNetworkTrim(log: Logger) {
-    val requestUrlMatch = Fingerprint(
-        definingClass = OKHTTP_REQUEST_BUILDER,
-        name = "url",
-        parameters = listOf("Ljava/lang/String;")
-    ).matchOrNull()
-
-    if (requestUrlMatch == null) {
-        log.warning("OkHttp Request\$Builder.url(String) not found; tracker trim skipped.")
-        return
-    }
-
-    requestUrlMatch.method.addInstructions(
-        0,
-        """
-            invoke-static { p1 }, $NETWORK_TRIM_CLASS->filterUrl(Ljava/lang/String;)Ljava/lang/String;
-            move-result-object p1
-        """
-    )
 }

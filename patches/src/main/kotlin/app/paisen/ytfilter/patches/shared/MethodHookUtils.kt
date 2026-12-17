@@ -1,23 +1,28 @@
-package app.paisen.ytfilter.patches.pocketfm
+package app.paisen.ytfilter.patches.shared
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import java.util.logging.Logger
 
-private fun findConcreteMatch(
+private const val OKHTTP_REQUEST_BUILDER = "Lokhttp3/Request\$Builder;"
+
+internal fun findConcreteMatch(
     log: Logger,
     definingClass: String,
-    methodName: String,
+    methodName: String?,
     parameters: List<String>?,
-    returnType: String,
-    required: Boolean
+    returnType: String?,
+    required: Boolean,
+    strings: List<String> = emptyList()
 ) = Fingerprint(
     definingClass = definingClass,
     name = methodName,
     parameters = parameters,
-    returnType = returnType
+    returnType = returnType,
+    strings = strings
 ).matchOrNull()?.takeIf { it.method.implementation != null } ?: run {
-    val msg = "$definingClass.$methodName($returnType) not concrete/found; hook skipped."
+    val label = methodName ?: strings.joinToString("/")
+    val msg = "$definingClass.$label not concrete/found; hook skipped."
     if (required) log.warning(msg) else log.fine(msg)
     null
 }
@@ -72,6 +77,39 @@ internal fun stubStringMethod(
         """
             const-string v0, "$escaped"
             return-object v0
+        """
+    )
+}
+
+internal fun hookOkHttpUrlFilter(log: Logger, filterClassDescriptor: String) {
+    val stringParams = listOf("Ljava/lang/String;")
+    val match = findConcreteMatch(
+        log = log,
+        definingClass = OKHTTP_REQUEST_BUILDER,
+        methodName = "url",
+        parameters = stringParams,
+        returnType = null,
+        required = false
+    ) ?: findConcreteMatch(
+        log = log,
+        definingClass = OKHTTP_REQUEST_BUILDER,
+        methodName = null,
+        parameters = stringParams,
+        returnType = null,
+        required = false,
+        strings = listOf("url", "ws:")
+    )
+
+    if (match == null) {
+        log.warning("OkHttp Request\$Builder.url(String) not found; network trim skipped.")
+        return
+    }
+
+    match.method.addInstructions(
+        0,
+        """
+            invoke-static { p1 }, $filterClassDescriptor->filterUrl(Ljava/lang/String;)Ljava/lang/String;
+            move-result-object p1
         """
     )
 }

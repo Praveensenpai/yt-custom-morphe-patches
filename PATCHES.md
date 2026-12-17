@@ -1,6 +1,17 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.3.0** (`main`) · **321 patches** across **4 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.3.0** (`main`) · **323 patches** across **5 apps** · back to [README](README.md)
+
+---
+
+## Discord (com.discord)
+
+**Supported versions:** `351.11 - Stable`
+
+| Patch | Details |
+|---|---|
+| **Discord Nag &amp; Emoji Upsell Declutter** | Suppresses Google Play rating prompts and disables Tier-0 Nitro upsell banners inside the native emoji picker. |
+| **Discord Telemetry &amp; Ad-ID Trim** | Returns a null Google Advertising ID, disables touch-event and ring telemetry, clears install referrer tracking, and blocks science/tracker endpoints over OkHttp. |
 
 ---
 

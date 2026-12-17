@@ -5834,6 +5834,40 @@
       "options": []
     },
     {
+      "name": "Discord Nag & Emoji Upsell Declutter",
+      "description": "Suppresses Google Play rating prompts and disables Tier-0 Nitro upsell banners inside the native emoji picker.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.discord",
+          "name": "Discord",
+          "description": null,
+          "apkFileType": "APK_REQUIRED",
+          "appIconColor": "#5865F2",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "351.11 - Stable",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Discord Rich Presence",
       "description": "Adds an option to show the playing song or video on your Discord profile.",
       "default": true,
@@ -5953,6 +5987,40 @@
             },
             {
               "version": "20.26.46",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Discord Telemetry & Ad-ID Trim",
+      "description": "Returns a null Google Advertising ID, disables touch-event and ring telemetry, clears install referrer tracking, and blocks science/tracker endpoints over OkHttp.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.discord",
+          "name": "Discord",
+          "description": null,
+          "apkFileType": "APK_REQUIRED",
+          "appIconColor": "#5865F2",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "351.11 - Stable",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 26,

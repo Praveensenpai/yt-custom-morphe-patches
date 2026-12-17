@@ -1,13 +1,13 @@
 package app.paisen.ytfilter.extension.pocketfm;
 
+import app.paisen.ytfilter.extension.shared.UrlFilterUtils;
+
 /**
  * Redirects third-party ad-network, offerwall, in-app promo, and analytics URLs
  * to an unroutable loopback port while leaving Pocket FM audio, DRM, and auth intact.
  */
 @SuppressWarnings("unused")
 public final class PocketFmNetworkTrim {
-
-    private static final String LOOPBACK_DROP_URL = "https://127.0.0.1:1/";
 
     private static final String[] BLOCKED_HOST_SUBSTRINGS = {
             "applovin.com",
@@ -64,35 +64,6 @@ public final class PocketFmNetworkTrim {
      * Hooked before OkHttp Request.Builder.url(String).
      */
     public static String filterUrl(String url) {
-        if (url == null || url.isEmpty()) {
-            return url;
-        }
-        String host = extractHostLower(url);
-        if (host.isEmpty()) {
-            return url;
-        }
-        for (String blocked : BLOCKED_HOST_SUBSTRINGS) {
-            if (host.equals(blocked) || host.endsWith("." + blocked)) {
-                return LOOPBACK_DROP_URL;
-            }
-        }
-        return url;
-    }
-
-    private static String extractHostLower(String url) {
-        int schemeEnd = url.indexOf("://");
-        int start = schemeEnd >= 0 ? schemeEnd + 3 : 0;
-        if (start >= url.length()) {
-            return "";
-        }
-        int end = url.length();
-        for (int i = start; i < end; i++) {
-            char c = url.charAt(i);
-            if (c == '/' || c == '?' || c == '#' || c == ':') {
-                end = i;
-                break;
-            }
-        }
-        return end > start ? url.substring(start, end).toLowerCase(java.util.Locale.ROOT) : "";
+        return UrlFilterUtils.filterHostUrl(url, BLOCKED_HOST_SUBSTRINGS);
     }
 }

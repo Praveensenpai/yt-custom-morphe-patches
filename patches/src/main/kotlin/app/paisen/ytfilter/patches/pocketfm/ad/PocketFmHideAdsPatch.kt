@@ -3,10 +3,10 @@ package app.paisen.ytfilter.patches.pocketfm.ad
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
-import app.paisen.ytfilter.patches.pocketfm.stubBooleanFalseMethod
-import app.paisen.ytfilter.patches.pocketfm.stubStringMethod
-import app.paisen.ytfilter.patches.pocketfm.stubVoidMethod
 import app.paisen.ytfilter.patches.shared.Constants.COMPATIBILITY_POCKETFM
+import app.paisen.ytfilter.patches.shared.stubBooleanFalseMethod
+import app.paisen.ytfilter.patches.shared.stubStringMethod
+import app.paisen.ytfilter.patches.shared.stubVoidMethod
 import java.util.logging.Logger
 
 private const val POCKET_ADS_MANAGER_IMPL = "Lcommon/manager/PocketAdsManagerImpl;"

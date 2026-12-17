@@ -1,8 +1,8 @@
 <div align="center">
 
-# 🎵 YouTube, YT Music Lite & Pocket FM
+# 🎵 Custom Morphe Patches
 
-**Ad-free YouTube, ultra-light audio-only YouTube Music, and clean Pocket FM listening for Android.**
+**Cleaner, lighter builds of YouTube, YouTube Music, Pocket FM, and Discord for Android.**
 
 [![Latest Release](https://img.shields.io/github/v/release/Praveensenpai/yt-custom-morphe-patches?style=for-the-badge&color=cba6f7)](https://github.com/Praveensenpai/yt-custom-morphe-patches/releases/latest)
 [![Android](https://img.shields.io/badge/Platform-Android-a6e3a1?style=for-the-badge&logo=android&logoColor=black)](https://morphe.software/)
@@ -23,7 +23,7 @@
 
    *(Or paste `https://github.com/Praveensenpai/yt-custom-morphe-patches` under **Settings → Sources → Add**.)*
 
-3. Pick **YouTube Music `9.35.54`**, **YouTube `21.35.448`**, or **Pocket FM `9.16.3`**, keep the default patches enabled, and tap **Patch**.
+3. Pick **YouTube Music `9.35.54`**, **YouTube `21.35.448`**, **Pocket FM `9.16.3`**, or **Discord `351.11`**, keep the default patches enabled, and tap **Patch**.
 
 ---
 
@@ -55,6 +55,15 @@ Three practical patches built for Pocket FM `9.16.3` (`com.radio.pocketfm`):
 - **🚫 Ad-Free Listening:** Blocks app-open, pre-roll, mid-roll, episode-transition, banner, and sponsored series ads without breaking episode autoplay.
 - **⚡ Lighter & Tracker-Free:** Disables heavy background ad SDKs and blocks ad, analytics, and offerwall trackers.
 - **🧹 Zero Nag Popups:** Hides app-rating prompts, purchase surveys, and promo popups. *(Server-locked VIP episodes remain unchanged.)*
+
+---
+
+## 💬 Discord Clean
+
+Native privacy and nag cleanup for Discord (`com.discord`, `351.11 - Stable`):
+
+- **🛡️ Telemetry & Ad-ID Trim:** Clears the Google Advertising ID and Install Referrer, disables touch-heatmap logging and telemetry rings, and blocks `/science`, Sentry, and AppsFlyer tracking.
+- **🧹 Review & Upsell Declutter:** Suppresses Google Play review popups and disables native Tier-0 Nitro upsell banners inside the emoji picker.
 
 ---
 

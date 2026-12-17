@@ -1,8 +1,8 @@
 package app.paisen.ytfilter.patches.pocketfm.declutter
 
 import app.morphe.patcher.patch.patch
-import app.paisen.ytfilter.patches.pocketfm.stubVoidMethod
 import app.paisen.ytfilter.patches.shared.Constants.COMPATIBILITY_POCKETFM
+import app.paisen.ytfilter.patches.shared.stubVoidMethod
 import java.util.logging.Logger
 
 private const val APP_RATING_VM =
