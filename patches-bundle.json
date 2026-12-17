@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-17T13:31:30",
-  "description": "## [1.3.0](https://github.com/Praveensenpai/yt-custom-morphe-patches/compare/v1.2.0...v1.3.0) (2026-12-17)\n\n### ✨ New Features\n\n* **pocketfm:** add Pocket FM Hide Ads, Lightweight Trim, and Popup Declutter patches ([8d1e463](https://github.com/Praveensenpai/yt-custom-morphe-patches/commit/8d1e463672daa3b00c0236ad0a6f341d05e53d9f))",
-  "download_url": "https://github.com/Praveensenpai/yt-custom-morphe-patches/releases/download/v1.3.0/patches-1.3.0.mpp",
+  "created_at": "2026-12-17T15:23:52",
+  "description": "## [1.4.0](https://github.com/Praveensenpai/yt-custom-morphe-patches/compare/v1.3.0...v1.4.0) (2026-12-17)\n\n### ✨ New Features\n\n* **discord:** add Discord Telemetry Trim and Upsell Declutter patches ([2e4a599](https://github.com/Praveensenpai/yt-custom-morphe-patches/commit/2e4a599a0f51d3d8d7f10a7721c4709d7efe6210))",
+  "download_url": "https://github.com/Praveensenpai/yt-custom-morphe-patches/releases/download/v1.4.0/patches-1.4.0.mpp",
   "signature_download_url": "",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "public_key": "BihkdPl/jGi3nlAu5ers89euq0V7iT09SBs1ABlN7ZQ="
 }
