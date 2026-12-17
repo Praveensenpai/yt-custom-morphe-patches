@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-16T20:08:57",
-  "description": "## [1.1.0](https://github.com/Praveensenpai/yt-custom-morphe-patches/compare/v1.0.0...v1.1.0) (2026-12-16)\n\n### ✨ New Features\n\n* Merge official Morphe Patches into single release bundle ([f54e945](https://github.com/Praveensenpai/yt-custom-morphe-patches/commit/f54e9456298264a63d4fd621ec8b5c69a347d323))\n* Release unified official + custom YT filter bundle ([eb4d037](https://github.com/Praveensenpai/yt-custom-morphe-patches/commit/eb4d037f8db9d8b33c95b2a6c39021a52b6efcbb))",
-  "download_url": "https://github.com/Praveensenpai/yt-custom-morphe-patches/releases/download/v1.1.0/patches-1.1.0.mpp",
+  "created_at": "2026-12-17T08:36:11",
+  "description": "## [1.2.0](https://github.com/Praveensenpai/yt-custom-morphe-patches/compare/v1.1.0...v1.2.0) (2026-12-17)\n\n### ✨ New Features\n\n* **music:** add YouTube Music Lite audio-only, declutter, defaults, and trim patches ([4f4cb26](https://github.com/Praveensenpai/yt-custom-morphe-patches/commit/4f4cb26d73bc212dd56c14180f4226b4525c46df))",
+  "download_url": "https://github.com/Praveensenpai/yt-custom-morphe-patches/releases/download/v1.2.0/patches-1.2.0.mpp",
   "signature_download_url": "",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "public_key": "BihkdPl/jGi3nlAu5ers89euq0V7iT09SBs1ABlN7ZQ="
 }
