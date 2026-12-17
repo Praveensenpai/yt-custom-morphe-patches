@@ -1,3 +1,9 @@
+## [1.3.0](https://github.com/Praveensenpai/yt-custom-morphe-patches/compare/v1.2.0...v1.3.0) (2026-12-17)
+
+### ✨ New Features
+
+* **pocketfm:** add Pocket FM Hide Ads, Lightweight Trim, and Popup Declutter patches ([8d1e463](https://github.com/Praveensenpai/yt-custom-morphe-patches/commit/8d1e463672daa3b00c0236ad0a6f341d05e53d9f))
+
 ## [1.2.0](https://github.com/Praveensenpai/yt-custom-morphe-patches/compare/v1.1.0...v1.2.0) (2026-12-17)
 
 ### ✨ New Features
