@@ -1,8 +1,8 @@
 <div align="center">
 
-# 🎵 YouTube & YT Music Lite
+# 🎵 YouTube, YT Music Lite & Pocket FM
 
-**Clean, distraction-free YouTube and an ultra-light, audio-only YouTube Music for Android.**
+**Ad-free YouTube, ultra-light audio-only YouTube Music, and clean Pocket FM listening for Android.**
 
 [![Latest Release](https://img.shields.io/github/v/release/Praveensenpai/yt-custom-morphe-patches?style=for-the-badge&color=cba6f7)](https://github.com/Praveensenpai/yt-custom-morphe-patches/releases/latest)
 [![Android](https://img.shields.io/badge/Platform-Android-a6e3a1?style=for-the-badge&logo=android&logoColor=black)](https://morphe.software/)
@@ -14,7 +14,7 @@
 
 ## 📲 Install in 3 Steps
 
-1. Install **Morphe Manager** and **GmsCore** (for Google sign-in) from [morphe.software](https://morphe.software/).
+1. Install **Morphe Manager** (plus **GmsCore** for YouTube/YT Music sign-in) from [morphe.software](https://morphe.software/).
 2. Tap the button below on your phone to open Morphe Manager and add this source automatically:
 
    <a href="https://morphe.software/add-source?github=Praveensenpai/yt-custom-morphe-patches">
@@ -23,7 +23,7 @@
 
    *(Or paste `https://github.com/Praveensenpai/yt-custom-morphe-patches` under **Settings → Sources → Add**.)*
 
-3. Pick **YouTube Music `9.35.54`** or **YouTube `21.35.448`**, keep the default patches enabled, and tap **Patch**.
+3. Pick **YouTube Music `9.35.54`**, **YouTube `21.35.448`**, or **Pocket FM `9.16.3`**, keep the default patches enabled, and tap **Patch**.
 
 ---
 
@@ -45,6 +45,16 @@ Private, on-device filtering that works whether you are signed in or logged out:
 - **🚫 1-Tap Channel Blocking:** Tap **`Block <Channel>`** in any `⋮` video, Short, or channel menu.
 - **🔍 Keyword & Regex Rules:** Hide unwanted topics across Home, Search, Up Next, Shorts, and Community Posts.
 - **🎛️ Built-In Controls:** Manage toggles, search channels, or import/export your list under **Settings → Morphe → Feed Filter Settings**.
+
+---
+
+## 🎙️ Pocket FM Clean
+
+Three practical patches built for Pocket FM `9.16.3` (`com.radio.pocketfm`):
+
+- **🚫 Ad-Free Listening:** Blocks app-open, pre-roll, mid-roll, episode-transition, banner, and sponsored series ads without breaking episode autoplay.
+- **⚡ Lighter & Tracker-Free:** Disables heavy background ad SDKs and blocks ad, analytics, and offerwall trackers.
+- **🧹 Zero Nag Popups:** Hides app-rating prompts, purchase surveys, and promo popups. *(Server-locked VIP episodes remain unchanged.)*
 
 ---
 

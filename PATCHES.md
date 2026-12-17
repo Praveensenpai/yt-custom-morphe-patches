@@ -1,6 +1,18 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.2.0** (`main`) · **318 patches** across **3 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.2.0** (`main`) · **321 patches** across **4 apps** · back to [README](README.md)
+
+---
+
+## Pocket FM (com.radio.pocketfm)
+
+**Supported versions:** `9.16.3`
+
+| Patch | Details |
+|---|---|
+| **Pocket FM Hide Ads** | Blocks app-open, pre-roll, mid-roll, post-roll, episode-boundary, banner, native, and sponsored-series ads while preserving uninterrupted episode playback. |
+| **Pocket FM Lightweight Trim** | Disables heavy ad-SDK background initialization and blocks ad, offerwall, and analytics trackers over OkHttp. |
+| **Pocket FM Popup &amp; Nag Declutter** | Suppresses rate-app bottom sheets, feedback/purchase surveys, and MoEngage promotional popups. |
 
 ---
 

@@ -15110,6 +15110,114 @@
       "options": []
     },
     {
+      "name": "Pocket FM Hide Ads",
+      "description": "Blocks app-open, pre-roll, mid-roll, post-roll, episode-boundary, banner, native, and sponsored-series ads while preserving uninterrupted episode playback.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.radio.pocketfm",
+          "name": "Pocket FM",
+          "description": null,
+          "apkFileType": "APK_REQUIRED",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "9ab3ed8e452c63fb3ec8ab904574ea14be3baba00736171fae420ee30c97420f"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "9.16.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Pocket FM Lightweight Trim",
+      "description": "Disables heavy ad-SDK background initialization and blocks ad, offerwall, and analytics trackers over OkHttp.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.radio.pocketfm",
+          "name": "Pocket FM",
+          "description": null,
+          "apkFileType": "APK_REQUIRED",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "9ab3ed8e452c63fb3ec8ab904574ea14be3baba00736171fae420ee30c97420f"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "9.16.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Pocket FM Popup & Nag Declutter",
+      "description": "Suppresses rate-app bottom sheets, feedback/purchase surveys, and MoEngage promotional popups.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.radio.pocketfm",
+          "name": "Pocket FM",
+          "description": null,
+          "apkFileType": "APK_REQUIRED",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "9ab3ed8e452c63fb3ec8ab904574ea14be3baba00736171fae420ee30c97420f"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "9.16.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Post quick buttons",
       "description": "Adds options to choose the two buttons on the right of the bar below posts (Repost, Share, Download, Copy link, Copy text, Award, Save, Follow post or Hide), or to hide them. This patch works with Reddit 2026.40.0 and newer.",
       "default": true,

@@ -63,4 +63,24 @@ object Constants {
             )
         )
     )
+
+    val COMPATIBILITY_POCKETFM = Compatibility(
+        name = "Pocket FM",
+        packageName = "com.radio.pocketfm",
+        apkFileType = ApkFileType.APK_REQUIRED,
+        appIconColor = 0xE50914,
+        signatures = setOf(
+            "9ab3ed8e452c63fb3ec8ab904574ea14be3baba00736171fae420ee30c97420f"
+        ),
+        targets = listOf(
+            AppTarget(
+                version = null,
+                isExperimental = true
+            ),
+            AppTarget(
+                version = "9.16.3",
+                minSdk = 24
+            )
+        )
+    )
 }
