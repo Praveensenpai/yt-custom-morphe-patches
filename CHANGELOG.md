@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/Praveensenpai/yt-custom-morphe-patches/compare/v1.1.0...v1.2.0) (2026-12-17)
+
+### ✨ New Features
+
+* **music:** add YouTube Music Lite audio-only, declutter, defaults, and trim patches ([4f4cb26](https://github.com/Praveensenpai/yt-custom-morphe-patches/commit/4f4cb26d73bc212dd56c14180f4226b4525c46df))
+
 ## [1.1.0](https://github.com/Praveensenpai/yt-custom-morphe-patches/compare/v1.0.0...v1.1.0) (2026-12-16)
 
 ### ✨ New Features

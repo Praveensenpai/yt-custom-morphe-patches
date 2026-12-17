@@ -29,13 +29,13 @@ Click the button below, or manually add this repository URL as a patch source in
 ## Patches list
 
 <!-- PATCHES_START -->
-> **[v1.1.0](https://github.com/Praveensenpai/yt-custom-morphe-patches/releases/tag/v1.1.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**314 patches** across **3 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.2.0](https://github.com/Praveensenpai/yt-custom-morphe-patches/releases/tag/v1.2.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**318 patches** across **3 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
 | 1 | [**Reddit**](PATCHES.md#reddit-comredditfrontpage) | 94 | `experimental 2026.50.0`, `experimental 2026.49.0`, `experimental 2026.48.2`, `2026.40.0`, `2026.24.0`, `2026.10.0` | [`com.reddit.frontpage`](https://play.google.com/store/apps/details?id=com.reddit.frontpage) |
 | 2 | [**YouTube**](PATCHES.md#youtube-comgoogleandroidyoutube) | 144 | `experimental 21.49.128`, `experimental 21.47.485`, `experimental 21.46.524`, `21.35.448`, `21.28.208`, `21.23.492`, `20.26.46` | [`com.google.android.youtube`](https://play.google.com/store/apps/details?id=com.google.android.youtube) |
-| 3 | [**YouTube Music**](PATCHES.md#youtube-music-comgoogleandroidappsyoutubemusic) | 71 | `experimental 9.50.51`, `experimental 9.49.54`, `experimental 9.44.56`, `9.35.54`, `9.15.51` | [`com.google.android.apps.youtube.music`](https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.music) |
+| 3 | [**YouTube Music**](PATCHES.md#youtube-music-comgoogleandroidappsyoutubemusic) | 75 | `experimental 9.50.51`, `experimental 9.49.54`, `experimental 9.44.56`, `9.35.54`, `9.15.51` | [`com.google.android.apps.youtube.music`](https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.music) |
 | 4 | [**Universal**](PATCHES.md#universal) | 5 | — | — |
 <!-- PATCHES_END -->
 

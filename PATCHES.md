@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.1.0** (`main`) · **314 patches** across **3 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.2.0** (`main`) · **318 patches** across **3 apps** · back to [README](README.md)
 
 ---
 
@@ -337,6 +337,10 @@
 | **Theme** | Adds options for theming, and settings to change the app foreground and background colors.<br><sub>Options: Dark theme color</sub> |
 | **Third-party lyrics** | Adds synced lyrics from 20+ providers with word-sync karaoke, translation, romanization, ruby, fullscreen, sharing and offline dictionaries. |
 | **Video effects** | Adds an option to change the colors of videos or add visual effects, such as black and white. |
+| **YTM Lite Audio-Only &amp; Quality** | Drops video adaptive streams when audio streams exist, prioritizes highest-bitrate audio formats, and seeds account-scoped audio-only and high-quality Data Saving defaults. |
+| **YTM Lite Defaults** | Applies audio-only, AMOLED, SponsorBlock, external downloader, and decluttered UI defaults on first launch.<br><sub>Options: External downloader package</sub> |
+| **YTM Lite Feed Declutter** | Hides podcasts, music video/Shorts shelves, comments, ticketing/merch cards, and promo banners while keeping Home, Explore, Library, and Related. |
+| **YTM Lite Lightweight Trim** | Short-circuits ad-measurement, telemetry, and video storyboard Cronet requests for lower RAM, battery, and data use. |
 
 ---
 
