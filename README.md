@@ -1,52 +1,119 @@
-# Praveensenpai YT & YTM Custom Morphe Patches
+<div align="center">
 
-Custom feed-filter patches for YouTube and lightweight **YTM Lite** patches for YouTube Music built on [Morphe](https://morphe.software/), automatically bundled with the latest official Morphe Patches for one-click install in Morphe Manager.
+# 🎵 YouTube & YT Music Lite — Custom Patches
 
-> **Work logged in or logged out:** YouTube filter rules stay local on device for Home, Search, Up Next, Shorts, and Community Posts, while YTM Lite enforces ad-free, audio-only high-bitrate playback and feed decluttering on YouTube Music.
+**Clean, distraction-free YouTube and an ultra-light, audio-only YouTube Music.**  
+No ads, no Shorts clutter, no podcasts pushed into your music — ready in minutes with **Morphe Manager**.
 
-## Features
+[![Latest Release](https://img.shields.io/github/v/release/Praveensenpai/yt-custom-morphe-patches?style=for-the-badge&color=cba6f7)](https://github.com/Praveensenpai/yt-custom-morphe-patches/releases/latest)
+[![Platform](https://img.shields.io/badge/Platform-Android-a6e3a1?style=for-the-badge&logo=android&logoColor=black)](https://morphe.software/)
+[![App Support](https://img.shields.io/badge/Apps-YouTube%20%26%20YT%20Music-89b4fa?style=for-the-badge&logo=youtube&logoColor=white)](https://github.com/Praveensenpai/yt-custom-morphe-patches/releases/latest)
+[![License](https://img.shields.io/badge/License-GPL%20v3.0-f38ba8?style=for-the-badge)](LICENSE)
 
-### YouTube
-- **Custom Feed Filter Hub (`Feed Filter Settings`):** Native dark-themed YouTube settings screen with quick toggles for Home & Up Next, Search Results, Shorts shelves & player, and Community Posts.
-- **Channel Blocking:** Block by channel ID (`UC...`), `@handle`, channel URL, or display name — with live unauthenticated YouTube Channel Search, a Recently Seen picker, and JSON file/URL/clipboard import & export.
-- **Keyword & Regex Blocking:** Plain case-insensitive keywords plus `/regex/flags` rules matched against video titles, channel names, and handles.
-- **Quick Block Flyout Menu:** `Block <Channel>` / `Unblock <Channel>` directly inside video card `⋮` menus, Shorts `⋮` menus, and channel page `⋮` overflow sheets.
-
-### YouTube Music (`YTM Lite`)
-- **Audio-Only & High Quality (`YTM Lite Audio-Only & Quality`):** Drops `video/*` adaptive streams when audio tracks exist, prioritizes highest-bitrate Opus/AAC formats (`774 > 141 > 251 > 140`), and seeds account-scoped audio-only / high-bitrate Data Saving defaults.
-- **Feed & Search Declutter (`YTM Lite Feed Declutter`):** Strips podcasts, episodes, Shorts, music-video/live-performance shelves, comments, ticketing/merch cards, and Music Premium promo banners while keeping Home, Search, Library, Lyrics, and Related intact.
-- **Curated First-Run Preset (`YTM Lite Defaults`):** Preconfigures AMOLED black theme (`PURE_BLACK`), ambient player gradient, SponsorBlock, external downloader routing (default `com.deniscerri.ytdl`), link sanitization, and hidden `Samples`/`Upgrade`/`Cast`/Video toggle clutter.
-- **Lightweight Network Trim (`YTM Lite Lightweight Trim`):** Short-circuits Cronet ad-measurement (`/pagead/`, `/api/stats/ads`, `/api/stats/atr`, `/pcs/activeview`), storyboard (`i.ytimg.com/sb/`), and `log_event` pings.
-
-### How to use these patches in Morphe Manager
-
-Click the button below, or manually add this repository URL as a patch source in Morphe Manager: `https://github.com/Praveensenpai/yt-custom-morphe-patches`
+<br>
 
 <a href="https://morphe.software/add-source?github=Praveensenpai/yt-custom-morphe-patches">
-  <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
+  <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="52">
 </a>
 
-## Patches list
+<br><br>
 
-<!-- PATCHES_START -->
-> **[v1.2.0](https://github.com/Praveensenpai/yt-custom-morphe-patches/releases/tag/v1.2.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**318 patches** across **3 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+[📲 Easy Setup](#-easy-3-step-install) • [🎵 YouTube Music Lite](#-youtube-music-lite) • [📺 YouTube Feed Filter](#-youtube-feed-filter) • [❓ FAQ](#-quick-faq)
 
-| # | App | Patches | Version | Package |
-|---|---|---|---|---|
-| 1 | [**Reddit**](PATCHES.md#reddit-comredditfrontpage) | 94 | `experimental 2026.50.0`, `experimental 2026.49.0`, `experimental 2026.48.2`, `2026.40.0`, `2026.24.0`, `2026.10.0` | [`com.reddit.frontpage`](https://play.google.com/store/apps/details?id=com.reddit.frontpage) |
-| 2 | [**YouTube**](PATCHES.md#youtube-comgoogleandroidyoutube) | 144 | `experimental 21.49.128`, `experimental 21.47.485`, `experimental 21.46.524`, `21.35.448`, `21.28.208`, `21.23.492`, `20.26.46` | [`com.google.android.youtube`](https://play.google.com/store/apps/details?id=com.google.android.youtube) |
-| 3 | [**YouTube Music**](PATCHES.md#youtube-music-comgoogleandroidappsyoutubemusic) | 75 | `experimental 9.50.51`, `experimental 9.49.54`, `experimental 9.44.56`, `9.35.54`, `9.15.51` | [`com.google.android.apps.youtube.music`](https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.music) |
-| 4 | [**Universal**](PATCHES.md#universal) | 5 | — | — |
-<!-- PATCHES_END -->
+</div>
 
-## Building locally
+---
 
-- Run `./gradlew buildAndroid`
-- The built patch bundle is written to `patches/build/libs/patches-*.mpp`
-- Patch alongside official Morphe patches using [Morphe Desktop](https://github.com/MorpheApp/morphe-desktop) or Morphe Manager.
+> [!TIP]
+> **One Source, Everything Included**  
+> You do not need to juggle multiple patch sources. Adding this single source gives you our **YouTube Feed Filter** and **YouTube Music Lite** experience together with all essential ad-blocking, SponsorBlock, AMOLED dark theme, and Google sign-in support already pre-bundled.
 
-See the [Morphe documentation](https://github.com/MorpheApp/morphe-documentation) for more details.
+---
 
-## License
+## 📲 Easy 3-Step Install
 
-Praveensenpai YT Filter Patches are licensed under the [GNU General Public License v3.0](LICENSE).
+No coding or computer required — everything happens right on your Android phone:
+
+```text
+┌──────────────────────────┐     ┌──────────────────────────┐     ┌──────────────────────────┐
+│  1️⃣  Get Morphe Manager   │ ──▶ │  2️⃣  Tap "Add to Morphe"  │ ──▶ │  3️⃣  Patch & Install APK │
+│  Install Morphe Manager  │     │  Adds this patch source  │     │  Pick YT or YT Music APK │
+│  + GmsCore (for sign-in) │     │  automatically in 1 tap  │     │  & tap Patch!            │
+└──────────────────────────┘     └──────────────────────────┘     └──────────────────────────┘
+```
+
+1. **Install Morphe Manager:** Download **Morphe Manager** (and **GmsCore / microG** when prompted so you can sign in to your Google account) from [morphe.software](https://morphe.software/).
+2. **Add This Source:** Tap the **Add to Morphe** button above — or inside Morphe Manager go to **Settings → Sources → Add** and paste:
+   ```text
+   https://github.com/Praveensenpai/yt-custom-morphe-patches
+   ```
+3. **Patch Your App:**
+   - **For YouTube Music Lite:** Select **YouTube Music `v9.35.54`** (recommended), keep the default patches enabled, tap **Patch**, and install.
+   - **For Clean YouTube:** Select **YouTube `v21.35.448`** (recommended), keep the default patches enabled, tap **Patch**, and install.
+
+---
+
+## 🎵 YouTube Music Lite
+
+Built to turn YouTube Music into a fast, battery-friendly, pure-music player out of the box — **no manual tweaking required on first launch.**
+
+| What You Get | How It Helps |
+|---|---|
+| **🚫 Zero Ads & Zero Upsells** | Blocks audio/video ads, full-screen popups, and all *"Get Music Premium"* banners across Home, Search, and Library. |
+| **🎧 Pure Audio-Only Mode** | Hides the Song/Video switcher and skips downloading heavy video streams or animated canvas loops — only high-quality audio plays. |
+| **🔊 High Quality Pre-Selected** | Automatically sets Mobile & Wi-Fi audio quality to **High** (`High bitrate` Opus/AAC) and removes mobile-data throttling on first launch. |
+| **🧹 Clean Home, Search & Library** | Strips out Podcasts, Episodes, Shorts, Music Video carousels, Comments, and Merch/Ticket cards while keeping **Home, Explore, Search, Library, Radio, Lyrics, and Related**. |
+| **🖤 AMOLED Black + Ambient Glow** | Pure `#000000` black theme for OLED battery savings with crisp album art and subtle ambient player colors. |
+| **⏭️ Smart Playback Extras** | Background & screen-off playback, **SponsorBlock** auto-skip for non-music segments, **Synced Lyrics**, **Return YouTube Dislike**, **Sleep Timer**, **Crossfade**, and **YTDLnis** external download support. |
+
+---
+
+## 📺 YouTube Feed Filter
+
+Take control of your YouTube recommendations whether you are **signed in or logged out**. All filter rules live privately on your device.
+
+- **🎛️ Built-In Filter Hub (`Feed Filter Settings`):** Toggle filtering cleanly for **Home & Up Next**, **Search Results**, **Shorts**, and **Community Posts** straight from YouTube Settings.
+- **🚫 1-Tap Channel Blocking:** Open the `⋮` menu on any video, Short, or channel page and tap **`Block <Channel>`** — blocked channels disappear across Home, Search, and Up Next immediately.
+- **🔍 Smart Keyword & Regex Rules:** Hide topics you never want to see using plain keywords or `/regex/` patterns matched against titles and channel names.
+- **🔎 Built-In Channel Picker & Backup:** Search channels directly inside settings, pick from channels you scrolled past recently, or import/export your blocklist anytime as JSON.
+
+---
+
+## ❓ Quick FAQ
+
+<details>
+<summary><b>How do I download songs for offline use in YouTube Music Lite?</b></summary>
+
+Tapping **Download** automatically hands the track off to an external downloader app (**YTDLnis** by default, or **Seal** if configured in patch options) so you can save clean MP3/M4A/Opus files directly to your phone.
+
+</details>
+
+<details>
+<summary><b>Why is GmsCore required for Google sign-in?</b></summary>
+
+Patched apps use a different package ID so they can coexist safely alongside official Google apps. **GmsCore** provides the lightweight bridge that lets you sign in with your Google account for synced playlists, likes, and subscriptions.
+
+</details>
+
+<details>
+<summary><b>Can I turn individual tweaks back on or off later?</b></summary>
+
+Yes! Open the app's **Settings → Morphe** (or **Settings → Morphe → Feed Filter Settings** in YouTube) at any time to customize themes, SponsorBlock, layout visibility, or filter rules.
+
+</details>
+
+<details>
+<summary><b>For developers & curious power users</b></summary>
+
+- This bundle also includes all upstream Morphe patches cleanly merged into one `.mpp` archive. Browse the full technical catalog in [PATCHES.md](PATCHES.md).
+- To build locally from source, run `./gradlew buildAndroid` — the compiled bundle is saved under `patches/build/libs/patches-*.mpp`.
+
+</details>
+
+---
+
+<div align="center">
+
+Licensed under the [GNU General Public License v3.0](LICENSE) · Built on [Morphe](https://morphe.software/)
+
+</div>
