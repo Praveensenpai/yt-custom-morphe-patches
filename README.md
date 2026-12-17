@@ -1,15 +1,22 @@
-# Praveensenpai YT Filter Patches
+# Praveensenpai YT & YTM Custom Morphe Patches
 
-Custom channel, keyword/regex, and Shorts feed filter patches for YouTube built on [Morphe](https://morphe.software/), automatically bundled with the latest official Morphe Patches for one-click install in Morphe Manager.
+Custom feed-filter patches for YouTube and lightweight **YTM Lite** patches for YouTube Music built on [Morphe](https://morphe.software/), automatically bundled with the latest official Morphe Patches for one-click install in Morphe Manager.
 
-> **Work logged in or logged out:** Rules are stored locally on device and filter Home, Search, Up Next, Shorts, and Community Posts regardless of Google account sign-in status.
+> **Work logged in or logged out:** YouTube filter rules stay local on device for Home, Search, Up Next, Shorts, and Community Posts, while YTM Lite enforces ad-free, audio-only high-bitrate playback and feed decluttering on YouTube Music.
 
 ## Features
 
+### YouTube
 - **Custom Feed Filter Hub (`Feed Filter Settings`):** Native dark-themed YouTube settings screen with quick toggles for Home & Up Next, Search Results, Shorts shelves & player, and Community Posts.
 - **Channel Blocking:** Block by channel ID (`UC...`), `@handle`, channel URL, or display name — with live unauthenticated YouTube Channel Search, a Recently Seen picker, and JSON file/URL/clipboard import & export.
 - **Keyword & Regex Blocking:** Plain case-insensitive keywords plus `/regex/flags` rules matched against video titles, channel names, and handles.
 - **Quick Block Flyout Menu:** `Block <Channel>` / `Unblock <Channel>` directly inside video card `⋮` menus, Shorts `⋮` menus, and channel page `⋮` overflow sheets.
+
+### YouTube Music (`YTM Lite`)
+- **Audio-Only & High Quality (`YTM Lite Audio-Only & Quality`):** Drops `video/*` adaptive streams when audio tracks exist, prioritizes highest-bitrate Opus/AAC formats (`774 > 141 > 251 > 140`), and seeds account-scoped audio-only / high-bitrate Data Saving defaults.
+- **Feed & Search Declutter (`YTM Lite Feed Declutter`):** Strips podcasts, episodes, Shorts, music-video/live-performance shelves, comments, ticketing/merch cards, and Music Premium promo banners while keeping Home, Search, Library, Lyrics, and Related intact.
+- **Curated First-Run Preset (`YTM Lite Defaults`):** Preconfigures AMOLED black theme (`PURE_BLACK`), ambient player gradient, SponsorBlock, external downloader routing (default `com.deniscerri.ytdl`), link sanitization, and hidden `Samples`/`Upgrade`/`Cast`/Video toggle clutter.
+- **Lightweight Network Trim (`YTM Lite Lightweight Trim`):** Short-circuits Cronet ad-measurement (`/pagead/`, `/api/stats/ads`, `/api/stats/atr`, `/pcs/activeview`), storyboard (`i.ytimg.com/sb/`), and `log_event` pings.
 
 ### How to use these patches in Morphe Manager
 

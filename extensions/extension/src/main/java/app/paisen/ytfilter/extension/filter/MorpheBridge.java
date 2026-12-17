@@ -109,7 +109,7 @@ public final class MorpheBridge {
         }
     }
 
-    static String getIdentifier(Object contextInterface) {
+    public static String getIdentifier(Object contextInterface) {
         ensureInit();
         if (contextInterface == null || getIdentifierMethod == null) {
             return "";
@@ -122,7 +122,7 @@ public final class MorpheBridge {
         }
     }
 
-    static StringBuilder getPathBuilder(Object contextInterface) {
+    public static StringBuilder getPathBuilder(Object contextInterface) {
         ensureInit();
         if (contextInterface == null || getPathBuilderMethod == null) {
             return null;
@@ -135,7 +135,7 @@ public final class MorpheBridge {
         }
     }
 
-    static byte[] getElementBytes(Object element) {
+    public static byte[] getElementBytes(Object element) {
         ensureInit();
         if (element == null || getElementBytesMethod == null) {
             return null;
