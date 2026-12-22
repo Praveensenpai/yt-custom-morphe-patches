@@ -1,3 +1,9 @@
+## [1.4.1](https://github.com/Praveensenpai/yt-custom-morphe-patches/compare/v1.4.0...v1.4.1) (2026-12-22)
+
+### 🚀 Updated App Support
+
+* Sync official Morphe Patches to v2.7.0 ([74cf401](https://github.com/Praveensenpai/yt-custom-morphe-patches/commit/74cf401976b12255aff938cf494e54686e987cfc))
+
 ## [1.4.0](https://github.com/Praveensenpai/yt-custom-morphe-patches/compare/v1.3.0...v1.4.0) (2026-12-17)
 
 ### ✨ New Features
