@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.4.1** (`main`) · **340 patches** across **5 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.4.2** (`main`) · **344 patches** across **5 apps** · back to [README](README.md)
 
 ---
 
@@ -48,7 +48,7 @@
 | **Custom branding name for Reddit** | Changes the Reddit app name to the name specified in patch options.<br><sub>Options: App name</sub> |
 | **Custom font** | Adds an option to replace Reddit Sans / Roboto with a custom TTF or OTF font file at runtime. |
 | **Customize navigation bar** | Adds options to restyle the bottom navigation bar, or the side rail on tablets, as a floating translucent or solid capsule. This patch works with Reddit 2026.24.0 and newer. |
-| **Customize post layout** | Adds options to show or hide the view count of posts, to move the vote and comment buttons of posts to the right side, to swap the vote and comment buttons, to hide the username, user avatar, subreddit icon and mod badges in the header of posts in the feeds, and to hide the whole header of posts that show the author. Moving and swapping the buttons works with Reddit 2026.39.0 and newer, and the header options work with Reddit 2026.24.0 and newer. While a header option is on, Reddit 2026.47.0 and newer show the header layout of the home feed in feeds that would use the newer credit bar layout. |
+| **Customize post layout** | Adds options to show or hide the view count of posts, to move the vote and comment buttons of posts to the right side, to swap the vote and comment buttons, to hide the username, user avatar, subreddit icon and mod badges in the header of posts in the feeds, to hide the whole header of posts that show the author, and to hide the menu button of posts in the feeds. Moving and swapping the buttons works with Reddit 2026.39.0 and newer, and the header options work with Reddit 2026.24.0 and newer. While a header option is on, Reddit 2026.47.0 and newer show the header layout of the home feed in feeds that would use the newer credit bar layout. |
 | **Default video quality** | Adds options to set the default video quality on Wi-Fi and mobile networks. |
 | **Disable bottom bar auto-hide** | Adds options to keep the bottom navigation bar visible while scrolling, and to turn this on or off by swiping up or down on the bar. |
 | **Disable home feed auto-refresh** | Adds an option to stop the home feed from reloading and jumping to the top when you return to the app. |
@@ -87,7 +87,9 @@
 | **Hide interactive posts** | Adds an option to hide game and other interactive app posts from the home feed and other recommended feeds. |
 | **Hide media viewer components** | Adds options to hide the "See the conversation" button, the title, buttons and video controls of the media viewer, and the status bar with them. Hiding the title, buttons and video controls requires Reddit 2026.38.0 or newer, and hiding the status bar requires Reddit 2026.40.0 or newer. |
 | **Hide navigation buttons** | Adds an editor to reorder, remove and add back buttons or add shortcut buttons in the navigation bar, and an option to show a Create post button in communities when the Create button is removed. |
+| **Hide pinned posts** | Adds an option to hide pinned posts in subreddit feeds. |
 | **Hide post buttons** | Adds options to hide the buttons of posts in the feeds, the post detail screen and the media viewer, such as the Join, vote, comment, award, repost and share buttons. Hiding the buttons below posts works with Reddit 2026.24.0 and newer. |
+| **Hide search bar logo** | Adds an option to hide the Reddit logo in the search bar. |
 | **Hide sidebar components** | Adds options to hide the sidebar components. |
 | **Hide suspension banner** | Adds an option to hide the banner shown while your account is suspended or banned. |
 | **Hide viewed posts** | Adds an option to hide posts you have already viewed from the Home, Following and Popular feeds. |
@@ -109,6 +111,7 @@
 | **Post quick buttons** | Adds options to choose the two buttons on the right of the bar below posts (Repost, Share, Download, Copy link, Copy text, Award, Save, Follow post or Hide), or to hide them. This patch works with Reddit 2026.40.0 and newer. |
 | **Post side panel** | Adds options to open posts in a panel next to the feed on wide tablet screens, or in a bottom sheet over the feed on narrower screens. |
 | **Private browsing mode** | Adds an option to choose whether private browsing uses Anonymous Browsing or Incognito. This patch works with Reddit 2026.40.0 to 2026.47.0. |
+| **Recently visited community limit** | Adds an option to set how many communities Reddit keeps in Recently Visited. |
 | **Redgifs audio** | Adds an option to play the original Redgifs video, which has audio, instead of Reddit's silent copy. |
 | **Remember collapsed comments** | Adds an option to keep comments you collapsed collapsed when reopening a post. |
 | **Remove subreddit dialog** | Adds options to remove the NSFW community warning, mature post and notifications suggestion dialogs by dismissing them automatically. |
@@ -138,13 +141,13 @@
 
 ## YouTube (com.google.android.youtube)
 
-**Supported versions:** `experimental 21.50.524` `experimental 21.49.128` `experimental 21.47.485` `21.35.448` `21.28.208` `21.23.492` `20.26.46`
+**Supported versions:** `experimental 21.50.524` `experimental 21.49.128` `21.35.448` `21.28.208` `21.23.492` `20.26.46`
 
 | Patch | Details |
 |---|---|
 | **AI channel filter** | Adds options to hide videos from channels flagged as AI-generated by the AiSList community list and to report AI channels from the video menu. |
 | **Add to queue** | Adds a video queue to the feed flyout menu, using either the Morphe queue or a native queue that uses YouTube's playlist interface. |
-| **Ambient mode** | Adds Enhanced Ambient mode, Shorts ambient mode, ambient colors for the home page and channel pages, and options to force Ambient mode on, bypass its power saving restrictions, and disable it entirely or in fullscreen. |
+| **Ambient mode** | Adds Enhanced Ambient mode, Shorts ambient mode, ambient colors for the home page, channel pages and the watch page, and options to force Ambient mode on, bypass its power saving restrictions, and disable it entirely or in fullscreen. |
 | **Android Auto parked app mode** | Declares YouTube a parked video app, so Android Auto and DriveDeck list it on the car screen by themselves. Android Auto still needs Unknown sources in its developer settings for a patched app.<br><sub>Options: Declare as a game</sub> |
 | **App refresh rate** | Adds an option to change the app refresh rate. |
 | **Ask flyout menu** | Adds a video menu entry that opens Ask for the video and summarizes the video. This patch works with YouTube 21.16.256 and newer. |
@@ -204,9 +207,8 @@
 | **Fullscreen video scale** | Adds options to stretch or zoom videos to fill the screen in fullscreen mode, or to align videos to the top or bottom of the screen. |
 | **Ghost mode** | Adds a ghost mode to watch videos without affecting YouTube watch history or recommendations. |
 | **Glass menus** | Adds an option to show the menus as frosted glass, with the content behind the menu blurred. This patch works on Android 12 and newer. |
-| **Glass player control buttons** | Adds an option to draw the background of the player control buttons, of the video time, of the fullscreen quick actions and of the SponsorBlock skip buttons as frosted glass. |
+| **Glass player control buttons** | Adds an option to draw the background of the player control buttons, of the video time, of the fullscreen quick actions, of the SponsorBlock skip buttons and of the swipe controls overlay as frosted glass. |
 | **Glass thumbnail badges** | Adds an option to draw the badges on the thumbnails of feed videos as frosted glass. |
-| **GmsCore support** | Allows the app to work without root by using a different package name when patched using a GmsCore instead of Google Play Services. |
 | **Hide Shorts components** | Adds options to hide components related to Shorts.<br><sub>Options: Hide Shorts app shortcut, Hide Shorts widget</sub> |
 | **Hide ads** | Adds options to hide general ads, Premium promotions and video ads. |
 | **Hide autoplay preview** | Adds an option to hide the autoplay preview at the end of videos. |
@@ -224,10 +226,12 @@
 | **Hide video action buttons** | Adds options to hide video action buttons in fullscreen and portrait modes. |
 | **Hold gesture** | Adds options to change the playback speed, to keep it and to run actions by dragging after tapping and holding the video player. |
 | **Keyboard shortcuts** | Adds options to control the player from a hardware keyboard, using the same keys the website does. |
+| **Liquid glass** | Adds an option to draw the glass navigation bar, glass miniplayer, glass menus, glass thumbnail badges and the player and miniplayer buttons as liquid glass. Before Android 13 a simpler glass is drawn. |
 | **Loop count** | Adds a player settings menu item to choose how many times the app loops a video, before it plays the next video. In a playlist, the loop count is remembered for each video. |
 | **Loop video** | Adds an option to loop videos and display loop video button in the video player. |
 | **Mark as watched** | Adds an item to the menus of videos in the feeds that adds the video to your watch history without playing it. |
 | **Media notification controls** | Adds options to disable the seekbar and previous/next buttons in the media notification and headphone controls. |
+| **MicroG support** | Allows the app to work without root by using a different package name when patched using a GmsCore instead of Google Play Services. |
 | **Miniplayer** | Adds options to change the in-app minimized player. Patching 21.28.208 and lower has more miniplayer types to choose from. |
 | **Mute button** | Adds an option to show a player button that mutes the video audio. |
 | **Navigation bar** | Adds options to hide and change the bottom navigation bar (such as the Shorts button) and the upper navigation toolbar.<br><sub>Options: Hide Search app shortcut, Hide Subscriptions app shortcut</sub> |
@@ -250,15 +254,15 @@
 | **Player icon style** | Adds an option to change the style of the player button icons.<br><sub>Options: Custom icons</sub> |
 | **Playlist button** | Adds an option to display a button in the video player that opens the playlist panel. |
 | **Playlist cleanup** | Adds an item to the menus of playlists and to the settings that removes many videos of a playlist at once. |
-| **Playlist improvements** | Adds options to widen playlist drag handles, reorder videos by long press, hide removal confirmations, and restore the old button that opens the playlist below the player. |
+| **Playlist improvements** | Adds options to widen playlist drag handles, reorder videos by long press, hide removal confirmations, keep the position of the playlist panel, and restore the old button that opens the playlist below the player. |
 | **Playlist search** | Adds a button to playlist pages to search the videos of that playlist, and a search field to the Save to playlist menu to find a playlist by its name. |
-| **PoToken provider** | Adds option to get PoToken using an external PoToken minter app. |
 | **Reload video** | Adds an option to display reload video button in the video player. |
 | **Remember live stream playback position** | Adds an option to remember the playback position of an ongoing live stream and resume from there when reopening that live stream. |
 | **Remove background playback restrictions** | Removes restrictions on background playback, including playing kids videos in the background. |
 | **Remove viewer discretion dialog** | Adds an option to remove the dialog that appears when opening a video that has been age-restricted by accepting it automatically. This does not bypass the age restriction. |
 | **Replay slower button** | Adds options to rewind and play part of the video at a slower speed, with a player button or by swiping left on the video. |
 | **Restore home feed** | Adds an option to show an undo button after the Home feed is refreshed, which brings back the feed the refresh replaced. |
+| **Restore old YouTube font** | Adds an option to use the previous YouTube font instead of the new YouTube Marquee font. This patch works with YouTube 21.32 and newer. |
 | **Restore original titles** | Adds an option to show the original video titles, video descriptions and channel descriptions instead of the auto-translated ones. |
 | **Return YouTube Dislike** | Adds an option to show the dislike count of videos with Return YouTube Dislike, and the like count and like ratio on the thumbnails of feed videos. |
 | **Return YouTube Username** | Adds an option to show channel names instead of handles in comments, below the video title and in Shorts. |
@@ -271,7 +275,8 @@
 | **Settings menu filter** | Adds an option to hide items on the standard YouTube settings screen by their visible name. |
 | **Shorts action buttons** | Adds Clear Screen and Download buttons and the view count to the Shorts player. The Clear Screen button works with YouTube 21.20 and newer. |
 | **Shorts autoplay** | Adds options to automatically play the next Short, and a Shorts player menu item to turn it on or off. |
-| **Shorts icon style** | Adds an option to change the style of the Shorts action button icons.<br><sub>Options: Custom icons</sub> |
+| **Shorts icon style** | Adds options to change the style of the Shorts action button icons and to fill the liked heart with a picked photo.<br><sub>Options: Custom icons</sub> |
+| **Shorts seekbar position** | Adds options to move the seekbar of the Shorts player up and change its side margins. |
 | **Skip silence** | Adds an option to automatically skip silent pauses in audio playback. |
 | **Sleep timer button** | Adds an option to display a button in the video player that opens the sleep timer. |
 | **Snackbar** | Adds options to hide the snackbar or change its colors and shape. |
@@ -331,7 +336,6 @@
 | **Force portrait orientation** | Adds an option to keep the app in portrait orientation when the device is rotated. |
 | **Gemini support for Android Auto** | Adds support for Gemini voice requests in Android Auto, such as "Hey Google, play ... on Morphe Music". |
 | **Glass menus** | Adds an option to show the menus as frosted glass, with the content behind the menu blurred. This patch works on Android 12 and newer. |
-| **GmsCore support** | Allows the app to work without root by using a different package name when patched using a GmsCore instead of Google Play Services. |
 | **Gradient effects** | Adds options to disable gradient background effects in the player, Home tab, and playlist or album headers. |
 | **Hide ads** | Adds options to hide fullscreen ads, Premium promotions and video ads. |
 | **Hide flyout menu components** | Adds options to hide individual items from the player and queue flyout menus. |
@@ -340,6 +344,7 @@
 | **Jam queue sharing** | Shares the host queue and playback controls through an authenticated Jam bridge. Root installation is not supported. |
 | **Manual song replacement** | Adds an option to replace songs of playlists with another song or video, using a YouTube or YouTube Music link. |
 | **Media notification controls** | Adds options to disable the seekbar and previous/next buttons in the media notification and headphone controls. |
+| **MicroG support** | Allows the app to work without root by using a different package name when patched using a GmsCore instead of Google Play Services. |
 | **Miniplayer previous and next buttons** | Adds options to show previous and next track buttons in the miniplayer. |
 | **Navigation bar** | Adds options to hide and change the bottom navigation bar (such as the Upgrade button) and the upper navigation toolbar. |
 | **Network proxy** | Adds settings to route supported network requests through an HTTP or HTTPS proxy. Including this patch may cause connectivity problems on certain devices |
@@ -352,7 +357,6 @@
 | **Player view count** | Adds an option to show the view count of the song or video before the like button of the player. |
 | **Playlist tags** | Adds an option to tag playlists from their menu, and to filter the Library playlists by tag. |
 | **Playlist track tap action** | Adds an option to play only the tapped track of a playlist or album, or to add it to the queue, instead of replacing the queue with the whole playlist. |
-| **PoToken provider** | Adds option to get PoToken using an external PoToken minter app. |
 | **Queue likes filter** | Adds an option to remove songs with few likes from auto-generated mixes and radio, using the like counts of Return YouTube Dislike. Playlists and albums are left unchanged. |
 | **Remember repeat state** | Adds an option to remember the repeat state when playing a new track or playlist. |
 | **Remember shuffle state** | Adds an option to remember the shuffle state when playing a new track or playlist. |
@@ -369,7 +373,7 @@
 | **Shuffle only unplayed album tracks** | Adds an option to shuffle only the album tracks that have not played yet when shuffle is turned on during an album. |
 | **Skip silence** | Adds an option to automatically skip silent pauses in audio playback. |
 | **Smart downloads** | Adds an option to automatically download the songs that are played often, and to remove them when they are no longer played. |
-| **Smart loudness control** | Adds an option to change the loudness target of loudness normalization from the player menu, and to raise the volume of quiet tracks. |
+| **Smart loudness control** | Adds an option to change the loudness target of loudness normalization from the player menu, to raise the volume of quiet tracks, and to change the sound with an equalizer, effects and 8D audio. |
 | **SoundProof** | Adds an option to skip tracks of artists reported as AI in the SoundProof community database. |
 | **SponsorBlock** | Adds options to enable and configure SponsorBlock, which can skip non-music segments. |
 | **Spoof app version** | Adds an option to trick the app into thinking you are running an older version. |
