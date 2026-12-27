@@ -2,7 +2,6 @@ package app.paisen.ytfilter.extension.storage;
 
 import android.content.Context;
 
-import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -32,7 +31,6 @@ import app.paisen.ytfilter.extension.storage.FilterRules.SurfaceConfig;
 public final class FilterRuleStore {
 
     private static final String RULES_FILE_NAME = "paisen_ytfilter_rules.json";
-    private static final int SCHEMA_VERSION = 1;
 
     private static final Object LOCK = new Object();
     private static volatile FilterSnapshot cachedSnapshot;
@@ -204,7 +202,7 @@ public final class FilterRuleStore {
     public static String exportToJson(Context context) {
         FilterSnapshot snap = getSnapshot(context);
         try {
-            return serializeSnapshot(snap).toString(2);
+            return FilterRuleSerializer.serializeSnapshot(snap).toString(2);
         } catch (JSONException e) {
             return "{}";
         }
@@ -216,7 +214,7 @@ public final class FilterRuleStore {
         }
         try {
             JSONObject root = new JSONObject(rawJson);
-            FilterSnapshot incoming = deserializeSnapshot(root);
+            FilterSnapshot incoming = FilterRuleSerializer.deserializeSnapshot(root);
 
             synchronized (LOCK) {
                 FilterSnapshot cur = getSnapshot(context);
@@ -284,7 +282,7 @@ public final class FilterRuleStore {
         File file = resolveFile(context);
         File tempFile = new File(file.getParentFile(), RULES_FILE_NAME + ".tmp");
         try {
-            String json = serializeSnapshot(snapshot).toString(2);
+            String json = FilterRuleSerializer.serializeSnapshot(snapshot).toString(2);
             try (FileOutputStream out = new FileOutputStream(tempFile)) {
                 out.write(json.getBytes(StandardCharsets.UTF_8));
                 out.getFD().sync();
@@ -316,7 +314,7 @@ public final class FilterRuleStore {
                 out.write(buf, 0, read);
             }
             String text = out.toString(StandardCharsets.UTF_8.name());
-            return deserializeSnapshot(new JSONObject(text));
+            return FilterRuleSerializer.deserializeSnapshot(new JSONObject(text));
         } catch (Exception e) {
             return new FilterSnapshot(
                     SurfaceConfig.defaults(),
@@ -325,125 +323,5 @@ public final class FilterRuleStore {
                     new ArrayList<>()
             );
         }
-    }
-
-    private static JSONObject serializeSnapshot(FilterSnapshot snap) throws JSONException {
-        JSONObject root = new JSONObject();
-        root.put("schemaVersion", SCHEMA_VERSION);
-
-        JSONObject surfaces = new JSONObject();
-        surfaces.put("enabled", snap.surfaces.enabled);
-        surfaces.put("homeAndUpNext", snap.surfaces.homeAndUpNext);
-        surfaces.put("search", snap.surfaces.search);
-        surfaces.put("shorts", snap.surfaces.shorts);
-        surfaces.put("posts", snap.surfaces.posts);
-        root.put("surfaces", surfaces);
-
-        JSONArray channelsArr = new JSONArray();
-        for (BlockedChannel ch : snap.channels) {
-            JSONObject obj = new JSONObject();
-            obj.put("channelId", ch.channelId);
-            obj.put("handle", ch.handle);
-            obj.put("displayName", ch.displayName);
-            obj.put("addedAt", ch.addedAt);
-            channelsArr.put(obj);
-        }
-        root.put("channels", channelsArr);
-
-        JSONArray keywordsArr = new JSONArray();
-        for (BlockedKeyword kw : snap.keywords) {
-            JSONObject obj = new JSONObject();
-            obj.put("pattern", kw.pattern);
-            obj.put("isRegex", kw.isRegex);
-            obj.put("matchTitle", kw.matchTitle);
-            obj.put("matchChannel", kw.matchChannel);
-            obj.put("addedAt", kw.addedAt);
-            keywordsArr.put(obj);
-        }
-        root.put("keywords", keywordsArr);
-
-        JSONArray urlsArr = new JSONArray();
-        for (String url : snap.remoteUrls) {
-            urlsArr.put(url);
-        }
-        root.put("remoteUrls", urlsArr);
-
-        return root;
-    }
-
-    private static FilterSnapshot deserializeSnapshot(JSONObject root) {
-        SurfaceConfig surfaces = SurfaceConfig.defaults();
-        JSONObject sObj = root.optJSONObject("surfaces");
-        if (sObj != null) {
-            surfaces = new SurfaceConfig(
-                    sObj.optBoolean("enabled", true),
-                    sObj.optBoolean("homeAndUpNext", true),
-                    sObj.optBoolean("search", true),
-                    sObj.optBoolean("shorts", true),
-                    sObj.optBoolean("posts", true)
-            );
-        }
-
-        List<BlockedChannel> channels = new ArrayList<>();
-        JSONArray chArr = root.optJSONArray("channels");
-        if (chArr != null) {
-            for (int i = 0; i < chArr.length(); i++) {
-                JSONObject item = chArr.optJSONObject(i);
-                if (item != null) {
-                    BlockedChannel ch = new BlockedChannel(
-                            item.optString("channelId", ""),
-                            item.optString("handle", ""),
-                            item.optString("displayName", ""),
-                            item.optLong("addedAt", 0L)
-                    );
-                    if (!ch.primaryLabel().isEmpty()) {
-                        channels.add(ch);
-                    }
-                } else {
-                    String raw = chArr.optString(i, "");
-                    if (!raw.isEmpty()) {
-                        channels.add(FilterRules.parseChannelInput(raw, ""));
-                    }
-                }
-            }
-        }
-
-        List<BlockedKeyword> keywords = new ArrayList<>();
-        JSONArray kwArr = root.optJSONArray("keywords");
-        if (kwArr != null) {
-            for (int i = 0; i < kwArr.length(); i++) {
-                JSONObject item = kwArr.optJSONObject(i);
-                if (item != null) {
-                    BlockedKeyword kw = new BlockedKeyword(
-                            item.optString("pattern", ""),
-                            item.optBoolean("isRegex", false),
-                            item.optBoolean("matchTitle", true),
-                            item.optBoolean("matchChannel", true),
-                            item.optLong("addedAt", 0L)
-                    );
-                    if (!kw.pattern.isEmpty()) {
-                        keywords.add(kw);
-                    }
-                } else {
-                    String raw = kwArr.optString(i, "");
-                    if (!raw.isEmpty()) {
-                        keywords.add(new BlockedKeyword(raw, false, true, true, 0L));
-                    }
-                }
-            }
-        }
-
-        List<String> urls = new ArrayList<>();
-        JSONArray urlArr = root.optJSONArray("remoteUrls");
-        if (urlArr != null) {
-            for (int i = 0; i < urlArr.length(); i++) {
-                String url = FilterRules.clean(urlArr.optString(i, ""));
-                if (!url.isEmpty()) {
-                    urls.add(url);
-                }
-            }
-        }
-
-        return new FilterSnapshot(surfaces, channels, keywords, urls);
     }
 }

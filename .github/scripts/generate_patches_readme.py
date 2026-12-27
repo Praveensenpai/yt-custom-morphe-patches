@@ -13,11 +13,10 @@ python3 generate_patches_readme.py <owner/repo> <branch> [patches-list.json] [RE
 import json
 import re
 import sys
-import urllib.error
-import urllib.request
-from concurrent.futures import ThreadPoolExecutor
-from html import escape, unescape
+from html import escape
 from pathlib import Path
+
+from readme_icons import existing_icons, resolve_icons
 
 #
 # Add the Play Store app icons to the generated README and PATCHES.md.
@@ -134,82 +133,6 @@ def app_icon(package_name, size, *, inline=False):
     # GitHub preserves this attribute when rendering inline images.
     alignment = ' align="absmiddle"' if inline else ""
     return f'<img src="{escape(src)}" width="{size}" height="{size}"{alignment} alt="">'
-
-
-class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
-    """Makes a redirect raise an HTTPError instead of being followed."""
-
-    def redirect_request(self, *args, **kwargs):
-        return None
-
-
-_no_redirect_opener = urllib.request.build_opener(_NoRedirectHandler)
-
-
-def icon_api_status(url):
-    """HTTP status of the icon API for a URL, or None if the request failed."""
-    # Cloudflare rejects the default Python user agent with a 403.
-    request = urllib.request.Request(
-        url, method="HEAD", headers={"User-Agent": "patches-readme-generator"}
-    )
-    try:
-        with _no_redirect_opener.open(request, timeout=15) as response:
-            return response.status
-    except urllib.error.HTTPError as ex:
-        # Redirects and error responses are raised, the status is the result.
-        return ex.code
-    except OSError as ex:
-        # Network failures, including timeouts.
-        sys.stderr.write(f"Icon lookup failed for {url}: {ex}\n")
-        return None
-
-
-def existing_icons(readme_text):
-    """Icon of each package in the README index table, keyed by package name."""
-    found = {}
-    for line in readme_text.splitlines():
-        img = re.search(r'<img src="([^"]*)"', line)
-        package = re.search(r"\[`([^`]+)`\]\(https://play\.google\.com/", line)
-        if img and package:
-            found[unescape(package.group(1))] = unescape(img.group(1))
-    return found
-
-
-def resolve_icon(package_name, existing):
-    """Icon of an app, or None if it could not be looked up.
-
-    An icon in ICON_OVERRIDES is always used. Otherwise an icon already in the README
-    is kept without a lookup: a verified icon, an icon added by hand, or the blank
-    icon of an app the icon API does not have. Only apps without an icon are looked
-    up, and None leaves the app without an icon so the next run looks it up again.
-    """
-    override = ICON_OVERRIDES.get(package_name)
-    if override:
-        return override
-
-    current = existing.get(package_name)
-    if current:
-        return current
-
-    api_url = f"{PLAY_STORE_ICON_URL}/{package_name}"
-    status = icon_api_status(api_url)
-    if status is not None and 300 <= status < 400:
-        print(f"Found icon for {package_name}")
-        return api_url
-    if status == 404:
-        print(f"No icon for {package_name}, using the blank icon")
-        return BLANK_ICON_PATH
-
-    # Other statuses, such as a Cloudflare 403 or a server error, may be temporary.
-    sys.stderr.write(f"Icon lookup failed for {package_name} (HTTP {status}), will retry next run\n")
-    return None
-
-
-def resolve_icons(package_names, existing):
-    """Icon of each package, missing icons looked up in parallel."""
-    with ThreadPoolExecutor(max_workers=8) as executor:
-        resolved = executor.map(lambda name: resolve_icon(name, existing), package_names)
-        return dict(zip(package_names, resolved))
 
 
 def app_anchor(app_name, package_name):
@@ -406,6 +329,7 @@ icons = (
         # The same package can be listed for more than one form factor.
         list(dict.fromkeys(entry["package"] for entry in sorted_packages)),
         existing_icons(readme),
+        ICON_OVERRIDES,
     )
     if INCLUDE_APP_ICONS
     else {}

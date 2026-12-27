@@ -1,8 +1,6 @@
 package app.paisen.ytfilter.extension.settings;
 
 import android.app.Activity;
-import android.content.ClipData;
-import android.content.ClipboardManager;
 import android.content.Intent;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
@@ -24,11 +22,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import app.paisen.ytfilter.extension.storage.FilterRuleStore;
-import app.paisen.ytfilter.extension.storage.FilterRules.BlockedChannel;
-import app.paisen.ytfilter.extension.storage.FilterRules.BlockedKeyword;
 import app.paisen.ytfilter.extension.storage.FilterRules.FilterSnapshot;
 import app.paisen.ytfilter.extension.storage.FilterRules.ImportResult;
-import app.paisen.ytfilter.extension.storage.FilterRules.SurfaceConfig;
 import app.paisen.ytfilter.extension.storage.FilterTransferHelper;
 
 /**
@@ -46,6 +41,33 @@ public class FilterSettingsActivity extends Activity {
     private FilterTheme theme;
     private LinearLayout contentContainer;
 
+    private final FilterSettingsCards.Callbacks cardCallbacks = new FilterSettingsCards.Callbacks() {
+        @Override
+        public void onRender() {
+            renderContent();
+        }
+
+        @Override
+        public void onStartExport() {
+            startExportPicker();
+        }
+
+        @Override
+        public void onStartImport() {
+            startImportPicker();
+        }
+
+        @Override
+        public void onFetchUrl(String url, boolean merge) {
+            fetchAndImportUrl(url, merge);
+        }
+
+        @Override
+        public void onApplyJson(String json, boolean merge) {
+            applyJsonImport(json, merge);
+        }
+    };
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         FilterTheme.applyYouTubeSettingsTheme(this);
@@ -58,7 +80,6 @@ public class FilterSettingsActivity extends Activity {
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(theme.bg);
         root.setFitsSystemWindows(true);
-
         root.addView(buildToolbar());
 
         ScrollView scroll = new ScrollView(this);
@@ -121,10 +142,7 @@ public class FilterSettingsActivity extends Activity {
             backBtn.setImageDrawable(backDrawable);
             backBtn.setBackground(null);
             backBtn.setContentDescription("Navigate up");
-            backBtn.setLayoutParams(new LinearLayout.LayoutParams(
-                    theme.dp(this, 56),
-                    theme.dp(this, 56)
-            ));
+            backBtn.setLayoutParams(new LinearLayout.LayoutParams(theme.dp(this, 56), theme.dp(this, 56)));
             backBtn.setOnClickListener(v -> finish());
             toolbar.addView(backBtn);
         } else {
@@ -133,10 +151,7 @@ public class FilterSettingsActivity extends Activity {
             backBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
             backBtn.setTextColor(theme.textPrimary);
             backBtn.setGravity(Gravity.CENTER);
-            backBtn.setLayoutParams(new LinearLayout.LayoutParams(
-                    theme.dp(this, 56),
-                    theme.dp(this, 56)
-            ));
+            backBtn.setLayoutParams(new LinearLayout.LayoutParams(theme.dp(this, 56), theme.dp(this, 56)));
             backBtn.setOnClickListener(v -> finish());
             toolbar.addView(backBtn);
         }
@@ -147,7 +162,6 @@ public class FilterSettingsActivity extends Activity {
         title.setTypeface(Typeface.DEFAULT_BOLD);
         title.setTextColor(theme.textPrimary);
         title.setPadding(theme.dp(this, 12), 0, theme.dp(this, 16), 0);
-
         toolbar.addView(title);
         return toolbar;
     }
@@ -156,337 +170,15 @@ public class FilterSettingsActivity extends Activity {
         contentContainer.removeAllViews();
         FilterSnapshot snap = FilterRuleStore.getSnapshot(this);
 
-        contentContainer.addView(buildSurfacesCard(snap.surfaces));
+        contentContainer.addView(FilterSettingsCards.buildSurfacesCard(this, theme, snap.surfaces));
         contentContainer.addView(theme.createSpacer(this, 12));
-        contentContainer.addView(buildChannelsCard(snap));
+        contentContainer.addView(FilterSettingsCards.buildChannelsCard(
+                this, theme, snap, executor, mainHandler, cardCallbacks
+        ));
         contentContainer.addView(theme.createSpacer(this, 12));
-        contentContainer.addView(buildKeywordsCard(snap));
+        contentContainer.addView(FilterSettingsCards.buildKeywordsCard(this, theme, snap, this::renderContent));
         contentContainer.addView(theme.createSpacer(this, 12));
-        contentContainer.addView(buildTransferCard(snap));
-    }
-
-    private View buildSurfacesCard(SurfaceConfig s) {
-        LinearLayout card = theme.createCard(this);
-        card.addView(theme.createSectionTitle(this, "Filter Engine & Targets"));
-        card.addView(theme.createMutedText(this, "Works whether logged in or logged out."));
-        card.addView(theme.createSpacer(this, 6));
-
-        card.addView(theme.createSwitchRow(
-                this,
-                "Enable Feed Filter",
-                "Master switch for all channel & keyword rules",
-                s.enabled,
-                checked -> FilterRuleStore.updateSurfaces(this, new SurfaceConfig(
-                        checked, s.homeAndUpNext, s.search, s.shorts, s.posts
-                ))
-        ));
-        card.addView(theme.createDivider(this));
-        card.addView(theme.createSwitchRow(
-                this,
-                "Home Feed & Up Next",
-                "Hide matching recommended & related videos",
-                s.homeAndUpNext,
-                checked -> FilterRuleStore.updateSurfaces(this, new SurfaceConfig(
-                        s.enabled, checked, s.search, s.shorts, s.posts
-                ))
-        ));
-        card.addView(theme.createSwitchRow(
-                this,
-                "Search Results",
-                "Hide matching videos & channels from search",
-                s.search,
-                checked -> FilterRuleStore.updateSurfaces(this, new SurfaceConfig(
-                        s.enabled, s.homeAndUpNext, checked, s.shorts, s.posts
-                ))
-        ));
-        card.addView(theme.createSwitchRow(
-                this,
-                "Shorts Feed & Shelves",
-                "Skip matching Shorts and hide Shorts shelves",
-                s.shorts,
-                checked -> FilterRuleStore.updateSurfaces(this, new SurfaceConfig(
-                        s.enabled, s.homeAndUpNext, s.search, checked, s.posts
-                ))
-        ));
-        card.addView(theme.createSwitchRow(
-                this,
-                "Community Posts",
-                "Hide matching posts in feeds",
-                s.posts,
-                checked -> FilterRuleStore.updateSurfaces(this, new SurfaceConfig(
-                        s.enabled, s.homeAndUpNext, s.search, s.shorts, checked
-                ))
-        ));
-        return card;
-    }
-
-    private View buildChannelsCard(FilterSnapshot snap) {
-        LinearLayout card = theme.createCard(this);
-
-        TextView title = theme.createSectionTitle(
-                this,
-                "Blocked Channels (" + snap.channels.size() + ")"
-        );
-        card.addView(title);
-        card.addView(theme.createMutedText(
-                this,
-                "Search YouTube directly, pick from channels seen in your feeds, or add manually."
-        ));
-        card.addView(theme.createSpacer(this, 10));
-
-        LinearLayout actions = new LinearLayout(this);
-        actions.setOrientation(LinearLayout.HORIZONTAL);
-
-        TextView searchBtn = theme.createPillButton(
-                this,
-                "Search YT",
-                theme.primaryBtnBg,
-                theme.primaryBtnText
-        );
-        searchBtn.setOnClickListener(v -> ChannelPickerDialogs.showLiveSearchDialog(
-                this, theme, executor, mainHandler, this::renderContent
-        ));
-
-        TextView recentBtn = theme.createPillButton(
-                this,
-                "Seen",
-                theme.secondaryBtnBg,
-                theme.secondaryBtnText
-        );
-        recentBtn.setOnClickListener(v -> ChannelPickerDialogs.showRecentlySeenDialog(
-                this, theme, this::renderContent
-        ));
-
-        TextView addBtn = theme.createPillButton(
-                this,
-                "+ Manual",
-                theme.secondaryBtnBg,
-                theme.secondaryBtnText
-        );
-        addBtn.setOnClickListener(v -> FilterDialogs.showAddChannelDialog(this, theme, this::renderContent));
-
-        LinearLayout.LayoutParams lp1 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.2f);
-        lp1.rightMargin = theme.dp(this, 6);
-        LinearLayout.LayoutParams lp2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 0.9f);
-        lp2.rightMargin = theme.dp(this, 6);
-        LinearLayout.LayoutParams lp3 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.0f);
-
-        actions.addView(searchBtn, lp1);
-        actions.addView(recentBtn, lp2);
-        actions.addView(addBtn, lp3);
-        card.addView(actions);
-
-        if (snap.channels.isEmpty()) {
-            card.addView(theme.createSpacer(this, 10));
-            card.addView(theme.createMutedText(this, "No channels blocked yet."));
-            return card;
-        }
-
-        for (BlockedChannel ch : snap.channels) {
-            card.addView(theme.createDivider(this));
-            card.addView(buildChannelRow(ch));
-        }
-        return card;
-    }
-
-    private View buildChannelRow(BlockedChannel ch) {
-        LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-
-        LinearLayout info = new LinearLayout(this);
-        info.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout.LayoutParams infoLp = new LinearLayout.LayoutParams(
-                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f
-        );
-        infoLp.rightMargin = theme.dp(this, 10);
-
-        TextView primary = new TextView(this);
-        primary.setText(ch.primaryLabel());
-        primary.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-        primary.setTypeface(Typeface.DEFAULT_BOLD);
-        primary.setTextColor(theme.textPrimary);
-        info.addView(primary);
-
-        String secondaryText = ch.secondaryLabel();
-        if (!secondaryText.isEmpty()) {
-            TextView secondary = theme.createMutedText(this, secondaryText);
-            secondary.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-            info.addView(secondary);
-        }
-
-        TextView removeBtn = theme.createPillButton(
-                this,
-                "Unblock",
-                theme.destructiveBg,
-                theme.destructiveText
-        );
-        removeBtn.setOnClickListener(v -> {
-            FilterRuleStore.removeChannel(this, ch);
-            renderContent();
-        });
-
-        row.addView(info, infoLp);
-        row.addView(removeBtn);
-        return row;
-    }
-
-    private View buildKeywordsCard(FilterSnapshot snap) {
-        LinearLayout card = theme.createCard(this);
-
-        LinearLayout header = new LinearLayout(this);
-        header.setOrientation(LinearLayout.HORIZONTAL);
-        header.setGravity(Gravity.CENTER_VERTICAL);
-
-        TextView title = theme.createSectionTitle(
-                this,
-                "Blocked Keywords (" + snap.keywords.size() + ")"
-        );
-        LinearLayout.LayoutParams titleLp = new LinearLayout.LayoutParams(
-                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f
-        );
-        header.addView(title, titleLp);
-
-        TextView addBtn = theme.createPillButton(
-                this,
-                "+ Add",
-                theme.primaryBtnBg,
-                theme.primaryBtnText
-        );
-        addBtn.setOnClickListener(v -> FilterDialogs.showAddKeywordDialog(this, theme, this::renderContent));
-        header.addView(addBtn);
-        card.addView(header);
-
-        card.addView(theme.createMutedText(
-                this,
-                "Matches video/post titles and/or channel names (plain text or regex)."
-        ));
-
-        if (snap.keywords.isEmpty()) {
-            card.addView(theme.createSpacer(this, 10));
-            card.addView(theme.createMutedText(this, "No keywords blocked yet."));
-            return card;
-        }
-
-        for (BlockedKeyword kw : snap.keywords) {
-            card.addView(theme.createDivider(this));
-            card.addView(buildKeywordRow(kw));
-        }
-        return card;
-    }
-
-    private View buildKeywordRow(BlockedKeyword kw) {
-        LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-
-        LinearLayout info = new LinearLayout(this);
-        info.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout.LayoutParams infoLp = new LinearLayout.LayoutParams(
-                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f
-        );
-        infoLp.rightMargin = theme.dp(this, 10);
-
-        TextView pattern = new TextView(this);
-        pattern.setText(kw.pattern);
-        pattern.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-        pattern.setTypeface(Typeface.DEFAULT_BOLD);
-        pattern.setTextColor(theme.textPrimary);
-        info.addView(pattern);
-
-        String meta = (kw.isRegex ? "Regex" : "Text")
-                + "  •  "
-                + (kw.matchTitle && kw.matchChannel ? "Title & Channel"
-                : kw.matchTitle ? "Title only" : "Channel only");
-        TextView metaView = theme.createMutedText(this, meta);
-        metaView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-        info.addView(metaView);
-
-        TextView removeBtn = theme.createPillButton(
-                this,
-                "Remove",
-                theme.destructiveBg,
-                theme.destructiveText
-        );
-        removeBtn.setOnClickListener(v -> {
-            FilterRuleStore.removeKeyword(this, kw);
-            renderContent();
-        });
-
-        row.addView(info, infoLp);
-        row.addView(removeBtn);
-        return row;
-    }
-
-    private View buildTransferCard(FilterSnapshot snap) {
-        LinearLayout card = theme.createCard(this);
-        card.addView(theme.createSectionTitle(this, "Import / Export Blocklists"));
-        card.addView(theme.createMutedText(
-                this,
-                "Share portable JSON blocklists or merge community lists from a URL."
-        ));
-        card.addView(theme.createSpacer(this, 12));
-
-        LinearLayout row1 = new LinearLayout(this);
-        row1.setOrientation(LinearLayout.HORIZONTAL);
-
-        TextView exportFileBtn = theme.createPillButton(
-                this, "Export JSON File", theme.secondaryBtnBg, theme.secondaryBtnText
-        );
-        exportFileBtn.setOnClickListener(v -> startExportPicker());
-
-        TextView importFileBtn = theme.createPillButton(
-                this, "Import JSON File", theme.secondaryBtnBg, theme.secondaryBtnText
-        );
-        importFileBtn.setOnClickListener(v -> startImportPicker());
-
-        LinearLayout.LayoutParams btnLp1 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        btnLp1.rightMargin = theme.dp(this, 8);
-        LinearLayout.LayoutParams btnLp2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        row1.addView(exportFileBtn, btnLp1);
-        row1.addView(importFileBtn, btnLp2);
-        card.addView(row1);
-
-        card.addView(theme.createSpacer(this, 8));
-
-        LinearLayout row2 = new LinearLayout(this);
-        row2.setOrientation(LinearLayout.HORIZONTAL);
-
-        TextView importUrlBtn = theme.createPillButton(
-                this, "Import from URL", theme.secondaryBtnBg, theme.secondaryBtnText
-        );
-        importUrlBtn.setOnClickListener(v ->
-                FilterDialogs.showImportUrlDialog(this, theme, this::fetchAndImportUrl));
-
-        TextView pasteBtn = theme.createPillButton(
-                this, "Paste JSON", theme.secondaryBtnBg, theme.secondaryBtnText
-        );
-        pasteBtn.setOnClickListener(v ->
-                FilterDialogs.showPasteJsonDialog(this, theme, this::applyJsonImport));
-
-        row2.addView(importUrlBtn, btnLp1);
-        row2.addView(pasteBtn, btnLp2);
-        card.addView(row2);
-
-        card.addView(theme.createSpacer(this, 8));
-
-        TextView copyJsonBtn = theme.createPillButton(
-                this, "Copy Current JSON to Clipboard", theme.secondaryBtnBg, theme.secondaryBtnText
-        );
-        copyJsonBtn.setOnClickListener(v -> {
-            ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
-            if (cm != null) {
-                cm.setPrimaryClip(ClipData.newPlainText("ytfilter-blocklist", FilterRuleStore.exportToJson(this)));
-                toast("Copied JSON blocklist to clipboard");
-            }
-        });
-        card.addView(copyJsonBtn);
-
-        if (!snap.remoteUrls.isEmpty()) {
-            card.addView(theme.createDivider(this));
-            card.addView(theme.createMutedText(this, "Imported URLs: " + snap.remoteUrls.size()));
-        }
-        return card;
+        contentContainer.addView(FilterSettingsCards.buildTransferCard(this, theme, snap, cardCallbacks));
     }
 
     private void startExportPicker() {
