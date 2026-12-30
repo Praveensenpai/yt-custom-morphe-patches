@@ -2,81 +2,54 @@
 
 # Custom Morphe Patches
 
-Choose what appears in YouTube, YouTube Music, Pocket FM and Discord on Android.
+**Cleaner, lighter builds of YouTube, YouTube Music, Pocket FM, and Discord for Android.**
 
-[![Download patches](https://img.shields.io/badge/Download_patches-89b4fa?style=flat&logo=github&logoColor=1e1e2e)](https://github.com/Praveensenpai/yt-custom-morphe-patches/releases/latest) [![Get help](https://img.shields.io/badge/Get_help-cba6f7?style=flat&logo=github&logoColor=1e1e2e)](https://github.com/Praveensenpai/yt-custom-morphe-patches/issues)
+[![Download Latest](https://img.shields.io/badge/Releases-Latest_Release-89b4fa?style=for-the-badge&logo=github&logoColor=1e1e2e)](https://github.com/Praveensenpai/yt-custom-morphe-patches/releases/latest)
+[![Quick Start](https://img.shields.io/badge/Quick_Start-Install-a6e3a1?style=for-the-badge&logo=android&logoColor=1e1e2e)](#quick-start)
+[![Report Issue](https://img.shields.io/badge/Support-Issues-f38ba8?style=for-the-badge&logo=github&logoColor=1e1e2e)](https://github.com/Praveensenpai/yt-custom-morphe-patches/issues)
+
+![Release](https://img.shields.io/github/v/release/Praveensenpai/yt-custom-morphe-patches?style=flat-square&color=cba6f7)
+![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?style=flat-square&logo=android&logoColor=black)
+![License](https://img.shields.io/badge/License-GPL--3.0-89b4fa?style=flat-square)
 
 </div>
 
-## Get started
+---
 
-Install [Morphe Manager](https://morphe.software/) on your phone. In **Settings > Sources > Add**, paste this address.
+## <img src="https://api.iconify.design/lucide/sparkles.svg?color=%23cba6f7" width="18" height="18" align="absmiddle" /> What's Included
 
-```text
-https://github.com/Praveensenpai/yt-custom-morphe-patches
-```
+| | App | What changes |
+| :---: | :--- | :--- |
+| <img src="https://api.iconify.design/lucide/music.svg?color=%23cba6f7" width="16" height="16" /> | **YouTube Music Lite** | Ad-free, audio-only high quality, AMOLED black, SponsorBlock, and hides Shorts/Podcasts. |
+| <img src="https://api.iconify.design/lucide/filter.svg?color=%2389b4fa" width="16" height="16" /> | **YouTube Feed Filter** | One-tap channel blocking plus private keyword filters across Home, Search, and Shorts. |
+| <img src="https://api.iconify.design/lucide/headphones.svg?color=%23a6e3a1" width="16" height="16" /> | **Pocket FM Clean** | Removes ads, heavy trackers, and nag popups without breaking autoplay. |
+| <img src="https://api.iconify.design/lucide/message-circle.svg?color=%23f9e2af" width="16" height="16" /> | **Discord Clean** | Trims telemetry, advertising IDs, review prompts, and Nitro upsell banners. |
 
-## Try it out
+---
 
-Select an app and a supported version. Review the changes before you tap **Patch**. For YouTube sign-in, install GmsCore from the Morphe site.
+## <img src="https://api.iconify.design/lucide/download.svg?color=%2389b4fa" width="18" height="18" align="absmiddle" /> Quick Start
 
-<details>
-<summary>YouTube Music</summary>
-
-Pre-configured on first launch for pure, battery-friendly music listening:
-
-- **Ad-Free & Upsell-Free:** Removes audio/video ads, popups, and Music Premium banners.
-- **Audio-Only & High Quality:** Hides the Video switch, skips video streams, and defaults to **High** audio quality.
-- **Clean Screens:** Hides Podcasts, Shorts, Music Video shelves, and Comments while keeping Home, Search, Library, Radio, Lyrics, and Related.
-- **AMOLED Black + Extras:** Pure black OLED theme, background playback, SponsorBlock, Return YouTube Dislike, Sleep Timer, Crossfade, and external **Download** support (YTDLnis).
-
-</details>
-
-<details>
-<summary>YouTube feed filters</summary>
-
-Private, on-device filtering that works whether you are signed in or logged out:
-
-- **1-Tap Channel Blocking:** Tap **`Block <Channel>`** in any `⋮` video, Short, or channel menu.
-- **Keyword & Regex Rules:** Hide unwanted topics across Home, Search, Up Next, Shorts, and Community Posts.
-- **Built-In Controls:** Manage toggles, search channels, or import/export your list under **Settings → Morphe → Feed Filter Settings**.
-
-</details>
-
-<details>
-<summary>Pocket FM</summary>
-
-Three practical patches built for Pocket FM `9.16.3` (`com.radio.pocketfm`):
-
-- **Ad-Free Listening:** Blocks app-open, pre-roll, mid-roll, episode-transition, banner, and sponsored series ads without breaking episode autoplay.
-- **Lighter & Tracker-Free:** Disables heavy background ad SDKs and blocks ad, analytics, and offerwall trackers.
-- **Zero Nag Popups:** Hides app-rating prompts, purchase surveys, and promo popups. *(Server-locked VIP episodes remain unchanged.)*
-
-</details>
-
-<details>
-<summary>Discord</summary>
-
-Native privacy and nag cleanup for Discord (`com.discord`, `351.11 - Stable`):
-
-- **Telemetry & Ad-ID Trim:** Clears the Google Advertising ID and Install Referrer, disables touch-heatmap logging and telemetry rings, and blocks `/science`, Sentry, and AppsFlyer tracking.
-- **Review & Upsell Declutter:** Suppresses Google Play review popups and disables native Tier-0 Nitro upsell banners inside the emoji picker.
-
-<details>
-<summary>Quick Notes</summary>
-
-- **Customize anytime:** Adjust or disable any tweak inside the app under ** Settings → Morphe**.
-- **External downloads:** Tapping Download in YouTube Music Lite opens ** YTDLnis** by default (customizable on `YTM Lite Defaults` before patching).
-- **Full patch catalog:** Includes all upstream Morphe patches in [PATCHES.md](PATCHES.md). Build locally with `./gradlew buildAndroid`.
-
-</details>
+1. Install **Morphe Manager** (plus **GmsCore** for YouTube/YT Music sign-in) from [morphe.software](https://morphe.software/).
+2. Tap below on your phone to add this source automatically:
 
 <div align="center">
-
-[GNU General Public License v3.0](LICENSE) · Powered by [Morphe](https://morphe.software/)
-
+  <a href="https://morphe.software/add-source?github=Praveensenpai/yt-custom-morphe-patches">
+    <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="46" />
+  </a>
 </div>
+
+3. Pick **YouTube Music `9.35.54`**, **YouTube `21.35.448`**, **Pocket FM `9.16.3`**, or **Discord `351.11`**, keep defaults enabled, and tap **Patch**.
+
+<details>
+<summary>Notes and full patch list</summary>
+
+- Tweak any option later inside the app under **Settings -> Morphe**.
+- See all upstream Morphe patches in [PATCHES.md](PATCHES.md). Build locally with `./gradlew buildAndroid`.
 
 </details>
 
-[License](LICENSE)
+---
+
+## License
+
+GPL-3.0 License · Powered by [Morphe](https://morphe.software/)
