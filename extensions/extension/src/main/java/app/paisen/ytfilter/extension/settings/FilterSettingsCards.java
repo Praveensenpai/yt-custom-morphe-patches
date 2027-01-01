@@ -193,7 +193,7 @@ final class FilterSettingsCards {
         header.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         TextView addBtn = theme.createPillButton(activity, "+ Add", theme.primaryBtnBg, theme.primaryBtnText);
-        addBtn.setOnClickListener(v -> FilterDialogs.showAddKeywordDialog(activity, theme, onRender));
+        addBtn.setOnClickListener(v -> FilterDialogs.showAddKeywordDialog(activity, theme, onRender::run));
         header.addView(addBtn);
         card.addView(header);
 
