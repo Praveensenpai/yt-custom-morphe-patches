@@ -25,6 +25,17 @@
 | <img src="https://api.iconify.design/lucide/headphones.svg?color=%23a6e3a1" width="16" height="16" /> | **Pocket FM Clean** | Removes ads, heavy trackers, and nag popups without breaking autoplay. |
 | <img src="https://api.iconify.design/lucide/message-circle.svg?color=%23f9e2af" width="16" height="16" /> | **Discord Clean** | Trims telemetry, advertising IDs, review prompts, and Nitro upsell banners. |
 
+### Experimental development patches
+
+These two patches are opt-in candidates, not yet verified on Android devices or included in a stable release.
+
+| App | Target version | Scope |
+|---|---|---|
+| MyJio Mobile Focus | `8.0.53` | Filters known non-mobile display sections, collapses home banner rows and hides news briefs; preserves native UI. |
+| Amazon India Lite | `32.20.2.300` | Hides verified Alexa shopping controls/cues and the video shortcut; retains Shopping, Now, Fresh and Pay. |
+
+Read [testing status, limitations and instructions](docs/experimental-lite-patches.md) before using a preview bundle. Account, login, checkout and payment changes are out of scope.
+
 ---
 
 ## <img src="https://api.iconify.design/lucide/download.svg?color=%2389b4fa" width="18" height="18" align="absmiddle" /> Quick Start
