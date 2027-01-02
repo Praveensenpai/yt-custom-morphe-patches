@@ -1,6 +1,16 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.4.2** (`main`) · **344 patches** across **5 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.5.0-dev.1** (`dev`) · **346 patches** across **7 apps** · back to [README](README.md)
+
+---
+
+## Amazon India (in.amazon.mShop.android.shopping)
+
+**Supported versions:** `experimental 32.20.2.300`
+
+| Patch | Details |
+|---|---|
+| **Amazon India Lite** | Hides native Alexa shopping assistant buttons and cues and the verified video shortcut. Retains Rufus, shopping categories, Pay, Now, Fresh, and account flows. |
 
 ---
 
@@ -12,6 +22,16 @@
 |---|---|
 | **Discord Nag &amp; Emoji Upsell Declutter** | Suppresses Google Play rating prompts and disables Tier-0 Nitro upsell banners inside the native emoji picker. |
 | **Discord Telemetry &amp; Ad-ID Trim** | Returns a null Google Advertising ID, disables touch-event and ring telemetry, clears install referrer tracking, and blocks science/tracker endpoints over OkHttp. |
+
+---
+
+## MyJio (com.jio.myjio)
+
+**Supported versions:** `experimental 8.0.53`
+
+| Patch | Details |
+|---|---|
+| **MyJio Mobile Focus (experimental)** | Collapses verified home display banners and filters known non-telecom home/navigation labels and news briefs. Native account, recharge and payment flows remain untouched. |
 
 ---
 

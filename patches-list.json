@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.4.2",
+  "version": "1.5.0-dev.1",
   "patches": [
     {
       "name": "A-B loop",
@@ -247,6 +247,35 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Amazon India Lite",
+      "description": "Hides native Alexa shopping assistant buttons and cues and the verified video shortcut. Retains Rufus, shopping categories, Pay, Now, Fresh, and account flows.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "in.amazon.mShop.android.shopping",
+          "name": "Amazon India",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#FF9900",
+          "signatures": [
+            "2f19adeb284eb36f7f07786152b9a1d14b21653203ad0b04ebbf9c73ab6d7625"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "32.20.2.300",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 31,
               "description": null
             }
           ]
@@ -12820,6 +12849,35 @@
               "version": "20.26.46",
               "versionCodes": null,
               "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "MyJio Mobile Focus (experimental)",
+      "description": "Collapses verified home display banners and filters known non-telecom home/navigation labels and news briefs. Native account, recharge and payment flows remain untouched.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.jio.myjio",
+          "name": "MyJio",
+          "description": null,
+          "apkFileType": "APK_REQUIRED",
+          "appIconColor": "#357DDB",
+          "signatures": [
+            "fbbd7cc8e99bf58cdc03d6fc006b9dabfb5d2b7aea00b69dbcbc783a15aa455b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.0.53",
+              "versionCodes": null,
+              "isExperimental": true,
               "minSdk": 26,
               "description": null
             }

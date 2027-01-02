@@ -1,3 +1,14 @@
+## [1.5.0-dev.1](https://github.com/Praveensenpai/yt-custom-morphe-patches/compare/v1.4.2...v1.5.0-dev.1) (2027-01-02)
+
+### ✨ New Features
+
+* add experimental MyJio and Amazon India Lite patches ([5636cb7](https://github.com/Praveensenpai/yt-custom-morphe-patches/commit/5636cb70f98029ff8091a079f52b4805575cee53))
+* Add experimental MyJio and Amazon India Lite patches ([#5](https://github.com/Praveensenpai/yt-custom-morphe-patches/issues/5)) ([630e9cd](https://github.com/Praveensenpai/yt-custom-morphe-patches/commit/630e9cd039fc2aef16ede445a5c5ea16a182585c))
+
+### 🐛 Bug Fixes
+
+* **build:** adapt keyword dialog render callback to OnRulesChanged ([92297fe](https://github.com/Praveensenpai/yt-custom-morphe-patches/commit/92297fe3d69b475df26248d21f1fd3295625002c))
+
 ## [1.4.2](https://github.com/Praveensenpai/yt-custom-morphe-patches/compare/v1.4.1...v1.4.2) (2026-12-25)
 
 ### 🚀 Updated App Support
