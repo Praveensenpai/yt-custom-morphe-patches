@@ -58,16 +58,6 @@ jobs:
         if: github.event_name != 'schedule' || steps.upstream.outputs.changed == 'true'
         run: npm install
 
-      - name: Test MyJio display filter
-        if: github.event_name != 'schedule' || steps.upstream.outputs.changed == 'true'
-        run: |
-          mkdir -p "$RUNNER_TEMP/myjio-test"
-          javac -d "$RUNNER_TEMP/myjio-test" \
-            extensions/myjio-lite/src/main/java/app/paisen/myjiolite/extension/MyJioLiteFilter.java \
-            tests/myjio-lite/MyJioLiteFilterTest.java \
-            tests/myjio-lite/fixtures/com/jio/myjio/dashboard/pojo/home/HomeMainContent.java
-          java -cp "$RUNNER_TEMP/myjio-test" app.paisen.myjiolite.extension.MyJioLiteFilterTest
-
       # Semantic release runs its own Gradle build command.
       # Only dev and main branch will generate a release as specified by .releaserc
       - name: Release

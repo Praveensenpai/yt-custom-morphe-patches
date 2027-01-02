@@ -25,14 +25,15 @@
 | <img src="https://api.iconify.design/lucide/headphones.svg?color=%23a6e3a1" width="16" height="16" /> | **Pocket FM Clean** | Removes ads, heavy trackers, and nag popups without breaking autoplay. |
 | <img src="https://api.iconify.design/lucide/message-circle.svg?color=%23f9e2af" width="16" height="16" /> | **Discord Clean** | Trims telemetry, advertising IDs, review prompts, and Nitro upsell banners. |
 
-### Experimental development patches
+### Experimental development patch
 
-These two patches are opt-in candidates, not yet verified on Android devices or included in a stable release.
+Amazon India Lite is opt-in, not yet verified on Android devices or included in a stable release.
 
 | App | Target version | Scope |
 |---|---|---|
-| MyJio Mobile Focus | `8.0.53` | Filters known non-mobile display sections, collapses home banner rows and hides news briefs; preserves native UI. |
 | Amazon India Lite | `32.20.2.300` | Hides verified Alexa shopping controls/cues and the video shortcut; retains Shopping, Now, Fresh and Pay. |
+
+MyJio Mobile Focus was withdrawn after the patched app failed login with a device integrity warning. Use the official MyJio app or [Jio self-care](https://www.jio.com/selfcare/login/mobile/).
 
 Read [testing status, limitations and instructions](docs/experimental-lite-patches.md) before using a preview bundle. Account, login, checkout and payment changes are out of scope.
 
@@ -50,6 +51,8 @@ Read [testing status, limitations and instructions](docs/experimental-lite-patch
 </div>
 
 3. Pick **YouTube Music `9.35.54`**, **YouTube `21.35.448`**, **Pocket FM `9.16.3`**, or **Discord `351.11`**, keep defaults enabled, and tap **Patch**.
+
+For the experimental Amazon patch, enable pre-release patches and experimental app versions for this source, then choose Apps → Amazon India → Patch in Expert mode. Select Amazon India Lite manually and use version `32.20.2.300`. The Sources patch list is a catalog, not patch selection.
 
 <details>
 <summary>Notes and full patch list</summary>

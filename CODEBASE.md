@@ -435,22 +435,6 @@ Entrypoint ──> CLI/Parser ──> Domain Logic ──> Infra/IO
   public static String fetchUrlText(String urlString) throws IOException
   ```
 
-### `extensions/myjio-lite/build.gradle.kts` (Role: tui, Lines: 7)
-- **Responsibility**: Core tui logic in extensions/myjio-lite/build.gradle.kts
-
-### `extensions/myjio-lite/src/main/java/app/paisen/myjiolite/extension/MyJioLiteFilter.java` (Role: general, Lines: 96)
-- **Responsibility**: Core general logic in extensions/myjio-lite/src/main/java/app/paisen/myjiolite/extension/MyJioLiteFilter.java
-- **Imports**: import java.lang.reflect.Method, import java.util.ArrayList, import java.util.List, import java.util.Locale, import java.util.function.Function
-- **Types & Enums**:
-  ```java
-  public final class MyJioLiteFilter
-  ```
-- **Public Functions & Signatures**:
-  ```java
-  public static List<?> filterDisplayList(List<?> source)
-  public static List<?> hideNewsBriefs(List<?> source)
-  ```
-
 ### `patches/build.gradle.kts` (Role: tui, Lines: 323)
 - **Responsibility**: Core tui logic in patches/build.gradle.kts
 - **Imports**: import com.android.tools.r8.CompilationMode, import com.android.tools.r8.D8, import com.android.tools.r8.D8Command, import com.android.tools.r8.OutputMode, import com.android.tools.r8.utils.ArchiveResourceProvider, import ru.vyarus.gradle.plugin.animalsniffer.AnimalSniffer, import java.net.URI, import java.util.zip.ZipEntry, import java.util.zip.ZipFile, import java.util.zip.ZipOutputStream
@@ -490,10 +474,6 @@ Entrypoint ──> CLI/Parser ──> Domain Logic ──> Infra/IO
 ### `patches/src/main/kotlin/app/paisen/ytfilter/patches/music/lightweight/YtmLiteLightweightPatch.kt` (Role: general, Lines: 60)
 - **Responsibility**: Core general logic in patches/src/main/kotlin/app/paisen/ytfilter/patches/music/lightweight/YtmLiteLightweightPatch.kt
 - **Imports**: import app.morphe.patcher.Fingerprint, import app.morphe.patcher.extensions.InstructionExtensions.addInstructions, import app.morphe.patcher.methodCall, import app.morphe.patcher.patch.patch, import app.morphe.patcher.util.registersUsed, import app.paisen.ytfilter.patches.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC, import com.android.tools.smali.dexlib2.AccessFlags, import com.android.tools.smali.dexlib2.Opcode, import java.util.logging.Logger
-
-### `patches/src/main/kotlin/app/paisen/ytfilter/patches/myjio/lite/MyJioLitePatch.kt` (Role: general, Lines: 76)
-- **Responsibility**: Core general logic in patches/src/main/kotlin/app/paisen/ytfilter/patches/myjio/lite/MyJioLitePatch.kt
-- **Imports**: import app.morphe.patcher.Fingerprint, import app.morphe.patcher.extensions.InstructionExtensions.addInstructions, import app.morphe.patcher.patch.ApkFileType, import app.morphe.patcher.patch.AppTarget, import app.morphe.patcher.patch.Compatibility, import app.morphe.patcher.patch.PatchException, import app.morphe.patcher.patch.patch, import app.morphe.patcher.patch.resourceXml, import com.android.tools.smali.dexlib2.Opcode, import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 ### `patches/src/main/kotlin/app/paisen/ytfilter/patches/pocketfm/ad/PocketFmHideAdsPatch.kt` (Role: general, Lines: 94)
 - **Responsibility**: Core general logic in patches/src/main/kotlin/app/paisen/ytfilter/patches/pocketfm/ad/PocketFmHideAdsPatch.kt
@@ -556,30 +536,6 @@ Entrypoint ──> CLI/Parser ──> Domain Logic ──> Infra/IO
 
 ### `settings.gradle.kts` (Role: general, Lines: 18)
 - **Responsibility**: Core general logic in settings.gradle.kts
-
-### `tests/myjio-lite/MyJioLiteFilterTest.java` (Role: general, Lines: 33)
-- **Responsibility**: Core general logic in tests/myjio-lite/MyJioLiteFilterTest.java
-- **Imports**: import com.jio.myjio.dashboard.pojo.home.HomeMainContent, import java.util.ArrayList, import java.util.List
-- **Types & Enums**:
-  ```java
-  final class MyJioLiteFilterTest
-  ```
-- **Public Functions & Signatures**:
-  ```java
-  public static void main(String[] args)
-  ```
-
-### `tests/myjio-lite/fixtures/com/jio/myjio/dashboard/pojo/home/HomeMainContent.java` (Role: general, Lines: 14)
-- **Responsibility**: Core general logic in tests/myjio-lite/fixtures/com/jio/myjio/dashboard/pojo/home/HomeMainContent.java
-- **Types & Enums**:
-  ```java
-  public final class HomeMainContent
-  ```
-- **Public Functions & Signatures**:
-  ```java
-  public HomeMainContent(String title)
-  public String getTitle()
-  ```
 
 ## 4. Execution Lifecycle Trace
 1. **Startup**: Entrypoint parses CLI flags & dispatches command.
