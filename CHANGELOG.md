@@ -1,3 +1,9 @@
+## [1.5.0-dev.2](https://github.com/Praveensenpai/yt-custom-morphe-patches/compare/v1.5.0-dev.1...v1.5.0-dev.2) (2027-01-02)
+
+### 🐛 Bug Fixes
+
+* withdraw incompatible MyJio patch ([5101d03](https://github.com/Praveensenpai/yt-custom-morphe-patches/commit/5101d03d0b5d60ca77bf731660fcbcc1771206da))
+
 ## [1.5.0-dev.1](https://github.com/Praveensenpai/yt-custom-morphe-patches/compare/v1.4.2...v1.5.0-dev.1) (2027-01-02)
 
 ### ✨ New Features

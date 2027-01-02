@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.5.0-dev.1** (`dev`) · **346 patches** across **7 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.5.0-dev.2** (`dev`) · **345 patches** across **6 apps** · back to [README](README.md)
 
 ---
 
@@ -22,16 +22,6 @@
 |---|---|
 | **Discord Nag &amp; Emoji Upsell Declutter** | Suppresses Google Play rating prompts and disables Tier-0 Nitro upsell banners inside the native emoji picker. |
 | **Discord Telemetry &amp; Ad-ID Trim** | Returns a null Google Advertising ID, disables touch-event and ring telemetry, clears install referrer tracking, and blocks science/tracker endpoints over OkHttp. |
-
----
-
-## MyJio (com.jio.myjio)
-
-**Supported versions:** `experimental 8.0.53`
-
-| Patch | Details |
-|---|---|
-| **MyJio Mobile Focus (experimental)** | Collapses verified home display banners and filters known non-telecom home/navigation labels and news briefs. Native account, recharge and payment flows remain untouched. |
 
 ---
 
