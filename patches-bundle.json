@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-25T12:59:54",
-  "description": "## [1.4.2](https://github.com/Praveensenpai/yt-custom-morphe-patches/compare/v1.4.1...v1.4.2) (2026-12-25)\n\n### 🚀 Updated App Support\n\n* Sync official Morphe Patches to v2.8.0 ([2675d4e](https://github.com/Praveensenpai/yt-custom-morphe-patches/commit/2675d4ef20cec820d2fa9ab9e83db6ba90ce0706))",
-  "download_url": "https://github.com/Praveensenpai/yt-custom-morphe-patches/releases/download/v1.4.2/patches-1.4.2.mpp",
+  "created_at": "2027-01-02T10:21:23",
+  "description": "## [1.5.0-dev.1](https://github.com/Praveensenpai/yt-custom-morphe-patches/compare/v1.4.2...v1.5.0-dev.1) (2027-01-02)\n\n### ✨ New Features\n\n* add experimental MyJio and Amazon India Lite patches ([5636cb7](https://github.com/Praveensenpai/yt-custom-morphe-patches/commit/5636cb70f98029ff8091a079f52b4805575cee53))\n* Add experimental MyJio and Amazon India Lite patches ([#5](https://github.com/Praveensenpai/yt-custom-morphe-patches/issues/5)) ([630e9cd](https://github.com/Praveensenpai/yt-custom-morphe-patches/commit/630e9cd039fc2aef16ede445a5c5ea16a182585c))\n\n### 🐛 Bug Fixes\n\n* **build:** adapt keyword dialog render callback to OnRulesChanged ([92297fe](https://github.com/Praveensenpai/yt-custom-morphe-patches/commit/92297fe3d69b475df26248d21f1fd3295625002c))",
+  "download_url": "https://github.com/Praveensenpai/yt-custom-morphe-patches/releases/download/v1.5.0-dev.1/patches-1.5.0-dev.1.mpp",
   "signature_download_url": "",
-  "version": "1.4.2",
+  "version": "1.5.0-dev.1",
   "public_key": "BihkdPl/jGi3nlAu5ers89euq0V7iT09SBs1ABlN7ZQ="
 }
